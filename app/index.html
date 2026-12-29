@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timssan · Application & Club</title>
+<meta name="description" content="Maquette de l'application Timssan connectée à Shopify et du Club Timssan (fidélité et parrainage), sur le site et dans l'app.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Sink;src:url("https://cdn.jsdelivr.net/gh/the-stue/font-@main/Sink.woff2") format("woff2");font-display:swap}
+:root{--bg:#FFFCF5;--ink:#0F2E4B;--ink2:#3d5670;--tint:#F3F1EA;--line:#C9CFD3;--card:#fff;--ok:#1f7a4d;--star:#00B67A;--warm:#E9E1CF;
+--f-t:Sink,"Arial Black",Impact,sans-serif;--f-l:"Barlow Condensed","Arial Narrow",sans-serif;--f-b:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;--f-s:"Luminaire Script",Yellowtail,cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.lab{font:600 13px/1 var(--f-l);text-transform:uppercase;letter-spacing:.16em;color:var(--ink2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,4vw)}
+.scr{font-family:var(--f-s);font-size:44px;line-height:.9;transform:rotate(-6deg);display:inline-block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px dashed var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:400 22px/1 var(--f-t);letter-spacing:.14em}
+.logo sup{font:600 9px var(--f-b);letter-spacing:0;margin-left:2px}
+.nav{display:flex;gap:22px;font-size:14px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+@media(max-width:820px){.nav{display:none}}
+.tag{font:600 12px/1 var(--f-l);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:7px 10px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="logo">TIMSSAN<sup>™</sup></span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#app">L'application</a>
+      <a href="#shopify">Connexion Shopify</a>
+      <a href="#club">Le Club</a>
+      <a href="#site">Sur le site</a>
+    </nav>
+    <span class="tag">Maquette · v1</span>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,118px)}
+.hero .scr{margin:-8px 0 0 18px;font-size:clamp(36px,4.4vw,56px)}
+.hero .lead{font-size:18px;max-width:34em;margin-top:28px;color:var(--ink2)}
+.pts{display:grid;gap:0;margin-top:32px;border-top:1px solid var(--line);max-width:560px}
+.pts div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pts b{font:600 14px/1.4 var(--f-l);text-transform:uppercase;letter-spacing:.1em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.jump button{border:1px solid var(--ink);background:none;border-radius:999px;padding:10px 14px;font-size:14px;min-height:44px}
+.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{font-size:13px;color:var(--ink2);margin-top:12px}
+.phone-col{position:sticky;top:84px;align-self:start}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero .phone-col{justify-self:center;position:static}}
+</style>
+<section class="hero" id="app">
+  <div class="wrap">
+    <div>
+      <p class="lab">[ Application iOS & Android · Club fidélité ]</p>
+      <h1 style="margin-top:18px">L'app Timssan.<br>Le Club en poche.</h1>
+      <span class="scr">Built for everyday</span>
+      <p class="lead">Une application à l'image du nouveau site, branchée directement sur la boutique Shopify. Les clients achètent les vrais produits, paient avec le paiement Shopify, et chaque commande arrive dans l'admin comme une commande du site. Le Club Timssan, fidélité et parrainage, remplace Loyoly sur le site comme dans l'app.</p>
+      <div class="pts">
+        <div><b>Catalogue</b><span>Produits, prix, stocks et couleurs lus en direct depuis Shopify.</span></div>
+        <div><b>Paiement</b><span>Checkout Shopify : carte, Apple Pay, Shop Pay, Alma 3×/4×.</span></div>
+        <div><b>Commandes</b><span>Dans l'admin Shopify, factures et e-mails comme d'habitude.</span></div>
+        <div><b>Club</b><span>Points, paliers, récompenses et parrainage, un seul compte site + app.</span></div>
+      </div>
+      <p class="lab" style="margin-top:34px">Essayer les écrans</p>
+      <div class="jump" id="jump"></div>
+      <p class="hint">Le téléphone est cliquable : choisissez une couleur, une taille, ajoutez au panier, payez, puis ouvrez le Club.</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone" id="phone" aria-label="Prototype de l'application Timssan">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="screen" id="screen"></div>
+        <nav class="tabs" id="tabs" aria-label="Menu de l'application"></nav>
+        <div class="sheet-bg" id="sheetBg"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Paiement"></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.phone{position:relative;width:390px;height:812px;border-radius:54px;background:var(--bg);box-shadow:0 0 0 11px #10161d,0 0 0 12px #2b333c,0 40px 80px -30px rgba(15,46,75,.45);overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#10161d;z-index:9}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-top:54px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 6px 22px}
+.tabs button{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:500;color:var(--ink2);min-height:48px;position:relative}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs button[aria-current=page] svg{stroke-width:2.1}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+@media(max-width:460px){.phone{width:100%;height:760px;border-radius:40px;box-shadow:0 0 0 8px #10161d,0 30px 60px -30px rgba(15,46,75,.45)}}
+
+/* écrans */
+.ah{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 12px}
+.ah .logo{font-size:19px}
+.icb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.icb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 14px 9px 10px;font-size:13px;font-weight:600;min-height:40px}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font:700 11px var(--f-l);font-style:normal}
+.sec{padding:0 18px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.sh h3{font-size:26px}
+.sh button{background:none;border:0;font-size:13px;text-decoration:underline;min-height:44px}
+.drop{margin:4px 18px 0;background:var(--ink);color:var(--bg);border-radius:4px;display:grid;grid-template-columns:1fr 46%;overflow:hidden;min-height:250px}
+.drop .tx{padding:20px 0 20px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.drop h2{font-size:44px}
+.drop .lab{color:#b9c6d3}
+.drop img{width:100%;height:100%;object-fit:contain;background:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:2px;background:var(--bg);color:var(--ink);font:600 14px/1 var(--f-l);letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-height:46px}
+.bt.dk{background:var(--ink);color:var(--bg)}
+.bt.full{width:100%;min-height:52px;font-size:15px}
+.bt.ln{background:none;border:1px solid var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:38px;font-size:13px;scroll-snap-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .pc{flex:0 0 150px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:0 18px}
+.pc{background:none;border:0;padding:0;text-align:left;display:grid;gap:6px}
+.pc .im{position:relative;background:var(--card);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
+.pc img{width:88%;height:88%;object-fit:contain}
+.pc .sw{position:absolute;left:8px;bottom:8px;display:flex;gap:4px}
+.pc .sw i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px rgba(15,46,75,.25)}
+.pc .fl{position:absolute;left:8px;top:8px;font:600 11px/1 var(--f-l);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 7px}
+.pc .nm{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.pc .nm b{font:400 15px/1.1 var(--f-t);letter-spacing:.02em}
+.pc .sb{font-size:12px;color:var(--ink2);line-height:1.3}
+.clubcard{margin:26px 18px 0;border:1px solid var(--ink);border-radius:4px;padding:16px;display:grid;gap:10px;background:var(--tint)}
+.bar{height:8px;background:#fff;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.small{font-size:12px;color:var(--ink2)}
+.stars{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.stars span{display:inline-flex;gap:2px}
+.stars span i{width:13px;height:13px;background:var(--star);display:grid;place-items:center}
+.stars span i::after{content:"";width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+/* fiche produit */
+.pd .gal{position:relative;background:#fff;aspect-ratio:4/5;display:grid;place-items:center}
+.pd .gal img{width:86%;height:86%;object-fit:contain}
+.back{position:absolute;top:10px;left:10px;background:var(--bg)!important}
+.pd .in{padding:18px;display:grid;gap:14px}
+.pd h2{font-size:46px}
+.pd .pr{display:flex;justify-content:space-between;align-items:center}
+.pd .pr b{font-size:18px;font-weight:600}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:40px;height:40px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.colors button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sizes button{min-height:46px;border:1px solid var(--line);background:#fff;border-radius:2px;font-weight:600;font-size:14px}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.earn{display:flex;align-items:center;gap:10px;background:var(--tint);padding:12px;border-radius:4px;font-size:13px}
+.earn i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 12px var(--f-l);font-style:normal}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:11px;text-align:center}
+.perks div{padding:10px 4px}
+.perks div+div{border-left:1px dashed var(--line)}
+.perks b{display:block;font-size:12px}
+/* panier */
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .im{background:#fff;aspect-ratio:3/4;display:grid;place-items:center}
+.line img{width:90%;height:90%;object-fit:contain}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-size:13px}
+.tot{display:grid;gap:8px;padding:16px 0;font-size:14px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-size:17px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+.reward{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--ink);padding:12px;border-radius:4px;font-size:13px}
+.sw2{position:relative;width:48px;height:28px;flex:none;border-radius:14px;border:0;background:var(--line)}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw2[aria-checked=true]{background:var(--ink)}
+.sw2[aria-checked=true]::after{transform:translateX(20px)}
+.empty{text-align:center;padding:60px 18px;display:grid;gap:14px;justify-items:center}
+/* feuille paiement */
+.sheet-bg{position:absolute;inset:0;background:rgba(15,46,75,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 30px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.pay{display:grid;gap:10px;margin-top:14px}
+.pay button{min-height:52px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.pay button.blk{background:#111;color:#fff;border-color:#111;justify-content:center}
+.pay button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.secure{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:12px}
+.ok{display:grid;justify-items:center;text-align:center;gap:12px;padding:20px 0}
+.ok .ck{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.ok .ck svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4}
+/* club */
+.mcard{margin:4px 18px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;display:grid;gap:16px;position:relative;overflow:hidden}
+.mcard::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border:1px solid rgba(255,252,245,.18);border-radius:50%}
+.mcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mcard .big{font:400 60px/.9 var(--f-t)}
+.mcard .lab{color:#b9c6d3}
+.mcard .bar{background:rgba(255,252,245,.18);box-shadow:none}
+.mcard .bar i{background:var(--bg)}
+.tier{font:600 12px/1 var(--f-l);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,252,245,.5);padding:7px 9px;border-radius:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 18px 0;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;padding:0 18px}
+.it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it .ic{width:40px;height:40px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.it .ic svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.it small{display:block;font-size:12px;color:var(--ink2)}
+.it .v{font:700 15px var(--f-l);letter-spacing:.04em;white-space:nowrap}
+.it .go{border:1px solid var(--ink);background:none;border-radius:2px;min-height:38px;padding:0 12px;font:600 13px var(--f-l);letter-spacing:.1em;text-transform:uppercase}
+.it .go:disabled{opacity:.35;cursor:not-allowed}
+.it .done{font-size:12px;color:var(--ok);font-weight:600}
+.tiers{display:grid;gap:10px;padding:0 18px}
+.tr{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:6px}
+.tr.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tr h4{margin:0;font:400 20px/1 var(--f-t);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.tr h4 span{font:600 12px var(--f-l);letter-spacing:.1em}
+.tr ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2)}
+/* parrainage */
+.ref{margin:0 18px;background:var(--tint);border-radius:6px;padding:20px;display:grid;gap:14px;text-align:center}
+.ref h2{font-size:40px}
+.code{display:flex;border:1px dashed var(--ink);border-radius:4px;background:#fff}
+.code span{flex:1;display:grid;place-items:center;font:700 20px var(--f-l);letter-spacing:.2em}
+.code button{border:0;border-left:1px dashed var(--ink);background:none;min-height:52px;padding:0 16px;font:600 13px var(--f-l);letter-spacing:.12em;text-transform:uppercase}
+.steps{display:grid;gap:0;padding:0 18px}
+.steps div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps b{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:700 15px var(--f-l)}
+.st{font-size:12px;font-weight:600;padding:5px 8px;border-radius:2px;background:var(--tint)}
+.st.ok2{background:#e3f1e8;color:var(--ok)}
+/* compte */
+.ord{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:8px;font-size:13px;background:#fff}
+.ord .row{display:flex;justify-content:space-between;align-items:center}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.track i{height:4px;background:var(--line);border-radius:2px}
+.track i.on{background:var(--ink)}
+.toast{position:absolute;left:18px;right:18px;bottom:96px;z-index:40;background:var(--ink);color:var(--bg);border-radius:6px;padding:12px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.sample{font-size:11px;color:var(--ink2);text-align:center;padding:18px 18px 26px}
+</style>
+
+<style>
+.band{background:var(--ink);color:var(--bg);padding:84px 0}
+.band .lab{color:#b9c6d3}
+.band h2{font-size:clamp(40px,6vw,76px);margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid rgba(255,252,245,.25)}
+.flow div{padding:22px 22px 26px 0;display:grid;gap:10px;align-content:start}
+.flow div+div{padding-left:22px;border-left:1px solid rgba(255,252,245,.25)}
+.flow b{font:400 26px/1 var(--f-t);text-transform:uppercase}
+.flow .n{font:600 13px var(--f-l);letter-spacing:.16em;color:#b9c6d3}
+.flow p{font-size:15px;color:#d9e1e8}
+.keep{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.keep span{border:1px solid rgba(255,252,245,.45);padding:9px 14px;border-radius:999px;font-size:14px}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(3){padding-left:0;border-left:0}.flow div:nth-child(n+3){border-top:1px solid rgba(255,252,245,.25)}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.flow div,.flow div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,252,245,.25)}}
+</style>
+<section class="band" id="shopify">
+  <div class="wrap">
+    <p class="lab">[ Connexion Shopify ]</p>
+    <h2>Une seule boutique.<br>Deux vitrines.</h2>
+    <p style="max-width:40em;margin-top:22px;color:#d9e1e8;font-size:17px">L'app ne copie pas la boutique, elle la lit. Rien à ressaisir : un produit ajouté, un prix modifié ou une taille épuisée dans Shopify apparaît aussitôt dans l'app.</p>
+    <div class="flow">
+      <div><span class="n">Étape 1</span><b>Catalogue en direct</b><p>Collections, produits, couleurs, tailles, stocks, promos et labels « Drop » viennent de Shopify.</p></div>
+      <div><span class="n">Étape 2</span><b>Panier Shopify</b><p>Le panier est un panier Shopify : codes promo, livraison offerte et règles de la boutique s'appliquent tels quels.</p></div>
+      <div><span class="n">Étape 3</span><b>Paiement Shopify</b><p>Le client paie dans le checkout sécurisé Shopify, avec les moyens de paiement déjà actifs sur le site.</p></div>
+      <div><span class="n">Étape 4</span><b>Commande normale</b><p>La commande tombe dans l'admin Shopify, canal « Application ». Facture, e-mails et préparation ne changent pas.</p></div>
+    </div>
+    <div class="keep"><span class="lab" style="margin-right:6px">On garde</span><span>Avis Loox</span><span>E-mails Klaviyo</span><span>Alertes retour en stock</span><span>Alma 3× / 4×</span><span>Facture automatique</span></div>
+  </div>
+</section>
+
+<style>
+.club{padding:84px 0}
+.club h2{font-size:clamp(40px,6vw,76px);margin-top:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:44px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font:600 13px var(--f-l);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:0 0 10px;border-bottom:1px solid var(--ink)}
+.tbl td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{text-align:right;font:700 17px var(--f-l);letter-spacing:.04em;white-space:nowrap;padding-left:12px}
+.lvl{display:grid;gap:14px;align-content:start}
+.lv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1px solid var(--ink);border-radius:4px;padding:18px 20px;background:#fff}
+.lv h3{font-size:30px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lv h3 span{font:600 13px var(--f-l);letter-spacing:.14em}
+.lv ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}
+.lv.dk{background:var(--ink);color:var(--bg)}
+.lv.dk ul{color:#d9e1e8}
+.note{font-size:13px;color:var(--ink2);margin-top:14px}
+.refx{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.refx div{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start}
+.refx div+div{padding-left:22px;border-left:1px solid var(--line)}
+.refx b{font:400 46px/1 var(--f-t)}
+.refx p{font-size:15px;color:var(--ink2)}
+@media(max-width:700px){.refx{grid-template-columns:1fr}.refx div,.refx div+div{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="club" id="club">
+  <div class="wrap">
+    <p class="lab">[ Le Club Timssan · fidélité & parrainage ]</p>
+    <h2>Chaque commande<br>compte double.</h2>
+    <p style="max-width:42em;margin-top:22px;font-size:17px;color:var(--ink2)">Un programme sur mesure, aux couleurs de la marque, qui remplace Loyoly. Le client a un seul compte : il gagne des points sur le site comme dans l'app, et les dépense aux deux endroits.</p>
+    <div class="cols">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Gagner des points</th><th style="text-align:right">Points</th></tr></thead>
+          <tbody id="earnTbl"></tbody>
+        </table>
+        <table class="tbl" style="margin-top:36px">
+          <thead><tr><th>Dépenser ses points</th><th style="text-align:right">Réduction</th></tr></thead>
+          <tbody id="redeemTbl"></tbody>
+        </table>
+        <p class="note">Barème proposé pour la maquette, à ajuster avec vous. La réduction devient un code Shopify unique, appliqué au paiement.</p>
+      </div>
+      <div class="lvl" id="lvls"></div>
+    </div>
+    <div class="refx">
+      <div><span class="lab">Parrainage · le filleul</span><b>−10 €</b><p>sur sa première commande, avec le lien ou le code de son parrain.</p></div>
+      <div><span class="lab">Parrainage · le parrain</span><b>+200 pts</b><p>soit 10 € offerts, crédités dès que la commande du filleul est expédiée.</p></div>
+      <div><span class="lab">Garde-fous</span><b>Anti-abus</b><p>Un filleul = un nouveau client, points retirés en cas de remboursement, plafond mensuel réglable.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.site{background:var(--tint);padding:84px 0}
+.site h2{font-size:clamp(40px,6vw,76px);margin-top:16px}
+.browser{margin-top:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,46,75,.5)}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+.bbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bbar span{margin-left:10px;font-size:12px;color:var(--ink2);background:var(--tint);padding:4px 12px;border-radius:999px}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px dashed var(--line);font-size:13px;gap:16px;flex-wrap:wrap}
+.shd nav{display:flex;gap:18px;flex-wrap:wrap}
+.shd .cur{border-bottom:1px solid var(--ink)}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;padding:40px 28px}
+.sbody h3{font-size:clamp(40px,5vw,64px)}
+.scard{background:var(--ink);color:var(--bg);border-radius:12px;padding:24px;display:grid;gap:14px}
+.scard .big{font:400 64px/.9 var(--f-t)}
+.scard .lab{color:#b9c6d3}
+.scard .bar{background:rgba(255,252,245,.2);box-shadow:none}.scard .bar i{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.sgrid div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:4px;font-size:13px}
+.sgrid b{font:700 20px var(--f-l)}
+.float{display:flex;justify-content:flex-end;padding:0 28px 18px}
+.fbtn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 18px 12px 12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(15,46,75,.6)}
+.fbtn i{width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font:700 12px var(--f-l);font-style:normal}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.why div{display:grid;gap:8px;align-content:start;border-top:1px solid var(--ink);padding-top:16px}
+.why b{font:400 22px/1.05 var(--f-t);text-transform:uppercase}
+.why p{font-size:15px;color:var(--ink2)}
+@media(max-width:900px){.sbody{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}.why{grid-template-columns:1fr}.float{justify-content:flex-start}}
+</style>
+<section class="site" id="site">
+  <div class="wrap">
+    <p class="lab">[ Sur le site · Espace membres ]</p>
+    <h2>Le même Club<br>sur timssan.com.</h2>
+    <p style="max-width:42em;margin-top:22px;font-size:17px;color:var(--ink2)">La page « Espace membres » actuelle, qui charge Loyoly, devient une vraie page du thème : même DA, chargement instantané sur mobile, et un bouton Club discret sur toutes les pages.</p>
+    <div class="browser" aria-label="Aperçu de la page Espace membres sur le site">
+      <div class="bbar"><i></i><i></i><i></i><span>timssan.com/pages/club</span></div>
+      <div class="shd"><span class="logo" style="font-size:18px">TIMSSAN<sup>™</sup></span><nav><span>Pantalons</span><span>Bermudas longs</span><span>Hauts</span><span>Le Parfum</span><span class="cur">Espace membres</span></nav><span>Panier [ 1 ]</span></div>
+      <div class="sbody">
+        <div style="display:grid;gap:18px;align-content:start">
+          <p class="lab">[ Le Club Timssan ]</p>
+          <h3>Bonjour Yanis.</h3>
+          <p style="color:var(--ink2)">Vous êtes à 160 points de votre prochaine récompense. Commandez, laissez un avis ou parrainez un ami pour y arriver plus vite.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="bt dk">Mes récompenses</span><span class="bt ln">Parrainer un ami</span></div>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div class="scard">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><p class="lab">Solde</p><div class="big">340 pts</div></div><span class="tier">Palier Built</span></div>
+            <div class="bar"><i style="width:68%"></i></div>
+            <p style="font-size:13px;color:#d9e1e8">340 / 500 pts · prochaine récompense : 25 € offerts</p>
+          </div>
+          <div class="sgrid"><div><span class="small">Commandes</span><b>4</b></div><div><span class="small">Filleuls</span><b>2</b></div><div><span class="small">Économisé</span><b>25 €</b></div></div>
+        </div>
+      </div>
+      <div class="float"><span class="fbtn"><i>340</i>Le Club</span></div>
+      <p class="sample" style="padding-top:0">Données d'exemple : client fictif.</p>
+    </div>
+    <div class="why">
+      <div><b>Vos données</b><p>Points et filleuls sont stockés dans Shopify, sur la fiche de chaque client.</p></div>
+      <div><b>Votre DA</b><p>Plus d'iframe ni de widget générique : le Club parle comme Timssan.</p></div>
+      <div><b>Un seul compte</b><p>Le client se connecte avec son compte Shopify, sur le site comme dans l'app.</p></div>
+      <div><b>Relances</b><p>Points gagnés, récompense dispo, drop à venir : e-mails Klaviyo et notifications dans l'app.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{padding:40px 0 48px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer class="foot">
+  <div class="wrap"><span>Maquette de présentation · les prix et produits viennent de la boutique, les données client sont fictives.</span><span>Les Monsieurs by Monsieur.H</span></div>
+</footer>
+
+<script>
+{
+const IMG = 'https://cdn.shopify.com/s/files/1/0454/2693/3911/files/';
+const im = (f, w = 600) => IMG + f + '?width=' + w;
+const SZ = ['38', '40', '42', '44', '46'];
+const P = [
+  { id: 'core', n: 'CORE', t: 'Jogpant denim', p: 89, r: 12, cat: 'denim', c: [['Amande', '#A9AE8A', 'jogpant-homme-core-amande-fantome.jpg'], ['Bleu glacier', '#C7D4E1', 'jogpant-homme-core-bleu-glacier-fantome-v2.jpg'], ['Gris clair', '#C4C5C2', 'jogpant-homme-core-gris-clair-fantome.jpg']], s: SZ, out: ['46'] },
+  { id: 'dark', n: 'DARK', t: 'Jogpant denim · Stone', p: 89, r: 66, cat: 'denim', c: [['Noir', '#24262A', 'dark_800fa4bb-f8d6-4247-b5d7-01e0cec905eb.png']], s: SZ, out: [] },
+  { id: 'alto', n: 'ALTO', t: 'Jogpant', p: 89, cat: 'jog', c: [['Kaki', '#6E6A4C', 'jogpant_duneo_1.png'], ['Gris', '#8C8F93', 'jogpant_gris.png'], ['Marine', '#1E2C44', 'jogpant_marine.png']], s: SZ, out: ['38'] },
+  { id: 'duneo', n: 'DUNEO', t: 'Jogpant denim', p: 89, cat: 'denim', drop: 'Drop · bientôt', c: [['Bleu', '#5B7898', 'jogpantduneo.png']], s: SZ, out: SZ },
+  { id: 'nuby', n: 'NUBY', t: 'Jogpant', p: 89, cat: 'jog', c: [['Noir', '#1D1E21', 'jogpant_Nuby_flottant.png']], s: SZ, out: [] },
+  { id: 'elvi', n: 'ELVI', t: 'Jogpant denim', p: 89, cat: 'denim', c: [['Gris stone', '#9A9A97', 'jogpant_elvi.png']], s: SZ, out: [] },
+  { id: 'tee', n: 'BUILT 280', t: 'T-shirt', p: 29, cat: 'hauts', c: [['Blanc', '#F4F3EF', 'tshirt_homme_blanc.png'], ['Noir', '#1D1E21', 'tshirt_homme_noir.png']], s: ['S', 'M', 'L', 'XL', 'XXL'], out: [] },
+  { id: 'p2209', n: '22.09', t: 'Eau de parfum', p: 125, cat: 'parfum', c: [['100 ml', '#557067', 'Parfum_22.09_peche_safran_et_ambre.png']], s: ['100 ml'], out: [], fmt: true }
+];
+const CATS = [['all', 'Tout'], ['jog', 'Jogpants'], ['denim', 'Denim'], ['hauts', 'Hauts'], ['parfum', 'Le Parfum']];
+const EARN = [
+  ['bag', 'Chaque achat', '1 € dépensé', '1 pt / €'],
+  ['user', 'Création du compte', 'Une fois', '+50'],
+  ['star', 'Avis produit', 'Via Loox, après livraison', '+30'],
+  ['cam', 'Avis avec photo', 'Via Loox', '+60'],
+  ['gift', 'Anniversaire', 'Chaque année', '+100'],
+  ['insta', 'Suivre @timssan', 'Instagram', '+20'],
+  ['ref', 'Parrainer un ami', 'Quand il commande', '+200']
+];
+const REDEEM = [[100, 5], [200, 10], [500, 25], [1000, 60]];
+const TIERS = [
+  ['Everyday', '0 pt', ['1 point par euro', 'Accès au Club et au parrainage', 'Alertes drops']],
+  ['Built', '500 pts / an', ['Accès aux drops 24 h avant tout le monde', 'Bonus anniversaire doublé', 'Livraison express offerte 1 fois par an']],
+  ['No-Limit', '1 200 pts / an', ['Points × 1,5 sur chaque achat', 'Livraison express toujours offerte', 'Pièce en avant-première chaque saison']]
+];
+const ICO = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  shop: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  club: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  cam: '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+  gift: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
+  insta: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8"/>',
+  ref: '<circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.8-3 3-4.6 5.5-4.6S12.7 17 13.5 20M13 16c1-.8 2.4-1.2 4-1.2 2.5 0 4.6 1.6 5.4 4.6"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/>'
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+
+const S = { tab: 'home', view: 'home', cat: 'all', pid: 'core', ci: 0, size: null, cart: [], pts: 340, use: false, clubSeg: 'gagner', done: { user: 1, insta: 1 }, order: null, pay: 'apple' };
+const $ = (id) => document.getElementById(id);
+const screen = $('screen');
+
+const card = (p, i = 0) => `<button class="pc" data-open="${p.id}" data-ci="${i}">
+  <span class="im">${p.drop ? `<span class="fl">${p.drop}</span>` : ''}<img src="${im(p.c[i][2], 400)}" alt="${p.n} ${p.t} ${p.c[i][0]}" loading="lazy">
+  ${p.c.length > 1 ? `<span class="sw">${p.c.map((c) => `<i style="background:${c[1]}"></i>`).join('')}</span>` : ''}</span>
+  <span class="nm"><b>${p.n}</b><span>${eur(p.p)}</span></span>
+  <span class="sb">${p.t} · ${p.c[i][0]}</span></button>`;
+
+const next = () => { const r = REDEEM.find((x) => x[0] > S.pts) || REDEEM[REDEEM.length - 1]; return r; };
+
+const V = {
+  home() {
+    const n = next();
+    return `<div class="ah"><span class="logo">TIMSSAN<sup>™</sup></span><span style="display:flex;gap:4px;align-items:center"><button class="pill" data-tab="club"><i>${S.pts}</i>Le Club</button><button class="icb" aria-label="Notifications" data-toast="Notifications : drops, points gagnés, colis expédié.">${svg('bell')}</button></span></div>
+    <div class="drop"><div class="tx"><div><p class="lab">[ Nouveau drop ]</p><h2 style="margin-top:10px">Duneo</h2><p style="font-size:13px;color:#d9e1e8;margin-top:8px">Jogpant denim vintage. Les membres Built l'ont 24 h avant.</p></div><button class="bt" data-open="duneo">Être prévenu</button></div><img src="${im('jogpantduneo.png', 500)}" alt="Jogpant DUNEO bleu"></div>
+    <div class="sh sec"><h3>Les essentiels</h3><button data-tab="shop">Tout voir</button></div>
+    <div class="rail">${['core', 'dark', 'alto', 'nuby', 'elvi'].map((id, k) => card(P.find((p) => p.id === id), id === 'alto' ? 2 : 0)).join('')}</div>
+    <div class="clubcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:400 22px var(--f-t);text-transform:uppercase">Le Club</b><span class="small">Palier Built</span></div><div class="bar"><i style="width:${Math.min(100, S.pts / n[0] * 100)}%"></i></div><p class="small">${S.pts} / ${n[0]} pts · ${n[1]} € offerts à ${n[0]} pts</p><button class="bt dk" data-tab="club">Voir mes avantages</button></div>
+    <div class="sh sec"><h3>Le parfum</h3></div>
+    <div class="sec"><button class="pc" data-open="p2209" style="grid-template-columns:120px 1fr;align-items:center;gap:14px;width:100%"><span class="im"><img src="${im('Parfum_22.09_peche_safran_et_ambre.png', 300)}" alt="Eau de parfum 22.09"></span><span style="display:grid;gap:6px"><b style="font:400 30px/1 var(--f-t)">22.09</b><span class="sb">Pêche, safran, ambre · 100 ml</span><span style="font-size:14px">${eur(125)}</span></span></button></div>
+    <p class="sample">Maquette : client et points fictifs.</p>`;
+  },
+  shop() {
+    const list = P.filter((p) => S.cat === 'all' || p.cat === S.cat);
+    return `<div class="ah"><h2 style="font-size:34px">Boutique</h2><button class="icb" aria-label="Rechercher" data-toast="Recherche dans tout le catalogue Shopify.">${svg('shop')}</button></div>
+    <div class="chips" role="group" aria-label="Catégories">${CATS.map(([k, l]) => `<button data-cat="${k}" aria-pressed="${S.cat === k}">${l}</button>`).join('')}</div>
+    <p class="small sec" style="margin:14px 0 12px">${list.length} produit${list.length > 1 ? 's' : ''}</p>
+    <div class="grid">${list.map((p) => card(p, p.id === 'alto' ? 2 : 0)).join('')}</div><div style="height:24px"></div>`;
+  },
+  product() {
+    const p = P.find((x) => x.id === S.pid), c = p.c[S.ci];
+    const alma = (p.p / 3).toFixed(2).replace('.', ',');
+    const soldAll = p.out.length === p.s.length;
+    return `<div class="pd"><div class="gal"><button class="icb back" aria-label="Retour" data-back>${svg('back')}</button>${p.drop ? `<span class="fl" style="position:absolute;right:12px;top:12px;font:600 11px/1 var(--f-l);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:6px 8px">${p.drop}</span>` : ''}<img src="${im(c[2], 800)}" alt="${p.n} ${p.t} ${c[0]}"></div>
+    <div class="in"><div><p class="lab">${p.t} · ${c[0]}</p><h2 style="margin-top:8px">${p.n}</h2></div>
+    <div class="pr"><b>${eur(p.p)}</b>${p.r ? `<span class="stars"><span>${'<i></i>'.repeat(5)}</span>${p.r} avis</span>` : ''}</div>
+    ${p.c.length > 1 ? `<div><p class="small" style="margin-bottom:8px">Couleur : <b style="color:var(--ink)">${c[0]}</b></p><div class="colors">${p.c.map((x, i) => `<button data-ci="${i}" aria-pressed="${i === S.ci}" aria-label="${x[0]}" style="background:${x[1]}"></button>`).join('')}</div></div>` : ''}
+    <div><p class="small" style="margin-bottom:8px">${p.fmt ? 'Format' : 'Taille'}${soldAll ? ' · bientôt disponible' : ''}</p><div class="sizes" style="${p.fmt ? 'grid-template-columns:120px' : ''}">${p.s.map((s) => { const o = p.out.includes(s); return `<button data-size="${s}" aria-pressed="${S.size === s}" ${o ? 'style="color:#9aa6b1;text-decoration:line-through;background:var(--tint)"' : ''}>${s}</button>`; }).join('')}</div></div>
+    ${soldAll ? `<button class="bt dk full" data-toast="C'est noté : on vous prévient dès le lancement du ${p.n}.">${svg('bell').replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"')}S'inscrire au drop</button>` : `<button class="bt dk full" data-add>Ajouter au panier · ${eur(p.p)}</button>`}
+    <div class="earn"><i>+${p.p}</i><span>points gagnés avec le Club${S.pts ? ` · vous en avez ${S.pts}` : ''}</span></div>
+    <p class="small">ou 3 × ${alma} € sans frais avec Alma</p>
+    <div class="perks"><div><b>24/48 h</b>Livraison offerte</div><div><b>14 jours</b>Pour changer d'avis</div>${p.fmt ? '<div><b>3× / 4×</b>Sans frais</div>' : '<div><b>Échange</b>Offert</div>'}</div>
+    </div></div>`;
+  },
+  cart() {
+    if (!S.cart.length) return `<div class="ah"><h2 style="font-size:34px">Panier</h2></div><div class="empty"><p>Votre panier est vide.</p><button class="bt dk" data-tab="shop">Voir la boutique</button></div>`;
+    const sub = S.cart.reduce((a, l) => a + l.p * l.q, 0);
+    const can = S.pts >= 100, disc = S.use && can ? 5 : 0;
+    return `<div class="ah"><h2 style="font-size:34px">Panier</h2><span class="small">${S.cart.reduce((a, l) => a + l.q, 0)} article(s)</span></div>
+    <div class="sec">${S.cart.map((l, i) => `<div class="line"><span class="im"><img src="${im(l.img, 200)}" alt=""></span><div><b style="font:400 17px var(--f-t)">${l.n}</b><p class="small">${l.t} · ${l.c} · ${l.s}</p><span class="qty"><button data-q="${i}" data-d="-1" aria-label="Retirer un">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="Ajouter un">+</button></span></div><b style="font-size:14px">${eur(l.p * l.q)}</b></div>`).join('')}
+    <div class="reward" style="margin-top:16px"><span><b>Utiliser 100 pts</b><br><span class="small">${can ? '−5 € sur cette commande' : 'Il vous faut 100 pts'}</span></span><button class="sw2" role="switch" aria-checked="${S.use && can}" aria-label="Utiliser 100 points" data-use ${can ? '' : 'disabled'}></button></div>
+    <div class="tot"><div><span>Sous-total</span><span>${eur(sub)}</span></div>${disc ? `<div><span>Récompense Club</span><span>−${eur(disc)}</span></div>` : ''}<div><span>Livraison 24/48 h</span><span>Offerte</span></div><div class="big"><span>Total</span><span>${eur(sub - disc)}</span></div><div class="small" style="display:block">Vous gagnez <b style="color:var(--ink)">+${Math.floor(sub - disc)} pts</b> avec cette commande.</div></div>
+    <button class="bt dk full" data-checkout>${svg('lock').replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"')}Payer · ${eur(sub - disc)}</button>
+    <p class="small" style="text-align:center;margin:12px 0 24px">Paiement sécurisé par Shopify Checkout</p></div>`;
+  },
+  club() {
+    const n = next();
+    const seg = S.clubSeg;
+    let body = '';
+    if (seg === 'gagner') body = `<div class="list">${EARN.map(([k, t, d, v]) => `<div class="it"><span class="ic">${svg(k)}</span><span>${t}<small>${d}</small></span>${S.done[k] ? `<span class="done">Fait ✓</span>` : k === 'ref' ? `<button class="go" data-view="ref">Inviter</button>` : k === 'bag' ? `<span class="v">${v}</span>` : k === 'star' || k === 'cam' ? `<span class="v">${v}</span>` : k === 'gift' ? `<button class="go" data-toast="Date d'anniversaire enregistrée : +100 pts le jour J.">Ajouter</button>` : `<span class="v">${v}</span>`}</div>`).join('')}</div>`;
+    if (seg === 'depenser') body = `<div class="list">${REDEEM.map(([pt, e]) => `<div class="it"><span class="ic">${svg('gift')}</span><span>${e} € offerts<small>${pt} points</small></span><button class="go" data-redeem="${pt}" ${S.pts >= pt ? '' : 'disabled'}>Échanger</button></div>`).join('')}</div><p class="small sec" style="margin-top:12px">Le code s'ajoute tout seul au prochain paiement, sur le site ou dans l'app.</p>`;
+    if (seg === 'paliers') body = `<div class="tiers">${TIERS.map(([t, s, l], i) => `<div class="tr ${i === 1 ? 'on' : ''}"><h4>${t}<span>${s}</span></h4><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>${i === 1 ? '<span class="small" style="color:var(--ink);font-weight:600">Votre palier actuel</span>' : ''}</div>`).join('')}</div>`;
+    return `<div class="ah"><h2 style="font-size:34px">Le Club</h2><button class="icb" aria-label="Parrainage" data-view="ref">${svg('ref')}</button></div>
+    <div class="mcard"><div class="row"><div><p class="lab">Yanis B.</p><div class="big" style="margin-top:8px">${S.pts}<span style="font-size:28px"> pts</span></div></div><span class="tier">Built</span></div><div class="bar"><i style="width:${Math.min(100, S.pts / n[0] * 100)}%"></i></div><p style="font-size:13px;color:#d9e1e8">Encore ${Math.max(0, n[0] - S.pts)} pts pour ${n[1]} € offerts</p></div>
+    <div class="seg" role="group" aria-label="Rubriques du Club">${[['gagner', 'Gagner'], ['depenser', 'Dépenser'], ['paliers', 'Paliers']].map(([k, l]) => `<button data-seg="${k}" aria-pressed="${seg === k}">${l}</button>`).join('')}</div>
+    <div style="height:6px"></div>${body}
+    <div class="sec" style="margin-top:20px"><button class="bt ln full" data-view="ref">${svg('ref').replace('<svg', '<svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6"')}Parrainer un ami · +200 pts</button></div>
+    <p class="sample">Barème proposé, client fictif.</p>`;
+  },
+  ref() {
+    return `<div class="ah"><button class="icb" aria-label="Retour" data-tab="club">${svg('back')}</button><span class="lab">Parrainage</span><span style="width:44px"></span></div>
+    <div class="ref"><p class="lab">[ Offrez 10 €, recevez 10 € ]</p><h2>Ramenez<br>un ami.</h2><p style="font-size:14px;color:var(--ink2)">Votre ami a 10 € de réduction sur sa première commande. Vous gagnez 200 pts dès qu'elle est expédiée.</p>
+    <div class="code"><span>YANIS10</span><button data-copy="YANIS10">Copier</button></div>
+    <button class="bt dk full" data-toast="Partage : WhatsApp, SMS, Instagram… avec le lien timssan.com/r/YANIS10">${svg('share').replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"')}Partager mon lien</button></div>
+    <div class="sh sec"><h3>Comment ça marche</h3></div>
+    <div class="steps"><div><b>1</b><span>Vous partagez votre lien ou votre code.</span></div><div><b>2</b><span>Votre ami passe sa première commande avec −10 €.</span></div><div><b>3</b><span>À l'expédition, +200 pts arrivent sur votre compte.</span></div></div>
+    <div class="sh sec"><h3>Mes filleuls</h3><span class="small">2 validés</span></div>
+    <div class="list">${[['Mehdi', 'Commande expédiée', 1], ['Thomas', 'Commande expédiée', 1], ['Ilyes', 'Invitation envoyée', 0]].map(([n, s, ok]) => `<div class="it"><span class="ic">${svg('user')}</span><span>${n}<small>${s}</small></span><span class="st ${ok ? 'ok2' : ''}">${ok ? '+200 pts' : 'En attente'}</span></div>`).join('')}</div>
+    <p class="sample">Filleuls fictifs.</p>`;
+  },
+  account() {
+    const o = S.order;
+    return `<div class="ah"><h2 style="font-size:34px">Compte</h2><span class="small">Yanis B.</span></div>
+    <div class="sec" style="display:grid;gap:12px">
+    ${o ? `<div class="ord"><div class="row"><b>Commande ${o.no}</b><span class="st">Préparation</span></div><div class="track"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="row small"><span>Payée · ${eur(o.tot)}</span><span>+${o.pts} pts à l'expédition</span></div></div>` : ''}
+    <div class="ord"><div class="row"><b>Commande #4821</b><span class="st ok2">Livrée</span></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="row small"><span>CORE · Amande · 42</span><button class="go" style="border:1px solid var(--ink);background:none;min-height:36px;padding:0 10px;font:600 12px var(--f-l);letter-spacing:.1em;text-transform:uppercase" data-toast="Avis Loox : +30 pts, +60 avec une photo.">Laisser un avis</button></div></div>
+    </div>
+    <div class="list" style="margin-top:12px">${[['bell', 'Alertes drops', 'Notifications activées'], ['pin', 'Adresses', '1 adresse enregistrée'], ['truck', 'Suivi de colis', 'Mis à jour en direct'], ['box', 'Retours et échanges', '14 jours, via le portail retours'], ['lock', 'Connexion', 'Compte client Shopify']].map(([k, t, d]) => `<div class="it"><span class="ic">${svg(k)}</span><span>${t}<small>${d}</small></span><span aria-hidden="true">›</span></div>`).join('')}</div>
+    <p class="sample">Client et commandes fictifs.</p>`;
+  }
+};
+
+const TABS = [['home', 'Accueil', 'home'], ['shop', 'Boutique', 'shop'], ['club', 'Club', 'club'], ['cart', 'Panier', 'bag'], ['account', 'Compte', 'user']];
+const JUMP = [['home', 'Accueil'], ['shop', 'Boutique'], ['product', 'Fiche produit'], ['cart', 'Panier & paiement'], ['club', 'Le Club'], ['ref', 'Parrainage'], ['account', 'Compte']];
+
+function render(keepScroll) {
+  const y = screen.scrollTop;
+  screen.innerHTML = V[S.view]();
+  screen.scrollTop = keepScroll ? y : 0;
+  const cnt = S.cart.reduce((a, l) => a + l.q, 0);
+  $('tabs').innerHTML = TABS.map(([k, l, ic]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${svg(ic)}${l}${k === 'cart' && cnt ? `<span class="badge">${cnt}</span>` : ''}</button>`).join('');
+  $('jump').innerHTML = JUMP.map(([k, l]) => `<button data-jump="${k}" aria-pressed="${S.view === k}">${l}</button>`).join('');
+}
+function go(view, tab) { S.view = view; S.tab = tab || ({ product: S.tab, ref: 'club' })[view] || view; render(); }
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+function sheet(html) { $('toast').classList.remove('on'); $('sheet').innerHTML = '<div class="grab"></div>' + html; $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); }
+function closeSheet() { $('sheet').classList.remove('on'); $('sheetBg').classList.remove('on'); }
+function payView() {
+  const sub = S.cart.reduce((a, l) => a + l.p * l.q, 0), disc = S.use && S.pts >= 100 ? 5 : 0, tot = sub - disc;
+  const opts = [['apple', 'Apple Pay'], ['shop', 'Shop Pay'], ['card', 'Carte bancaire'], ['alma', 'Alma · 3× ' + (tot / 3).toFixed(2).replace('.', ',') + ' €']];
+  sheet(`<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:400 26px var(--f-t);text-transform:uppercase">Paiement</b><span style="font-weight:700">${eur(tot)}</span></div>
+  <p class="small" style="margin-top:6px">Livraison à Yanis B. · 24/48 h offerte${disc ? ' · récompense −5 € appliquée' : ''}</p>
+  <div class="pay" role="group" aria-label="Moyen de paiement">${opts.map(([k, l]) => `<button data-pm="${k}" aria-pressed="${S.pay === k}"><span>${l}</span><span aria-hidden="true">${S.pay === k ? '●' : '○'}</span></button>`).join('')}</div>
+  <div class="pay"><button class="blk" data-confirm>Confirmer le paiement</button></div>
+  <p class="secure">${svg('lock').replace('<svg', '<svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8"')}Checkout Shopify : les moyens de paiement déjà actifs sur timssan.com.</p>`);
+}
+function done() {
+  const sub = S.cart.reduce((a, l) => a + l.p * l.q, 0), disc = S.use && S.pts >= 100 ? 5 : 0, tot = sub - disc;
+  if (disc) S.pts -= 100;
+  S.order = { no: '#4907', tot, pts: Math.floor(tot) };
+  sheet(`<div class="ok"><span class="ck">${svg('check')}</span><b style="font:400 30px/1 var(--f-t);text-transform:uppercase">Merci Yanis</b><p style="font-size:14px">Commande ${S.order.no} confirmée · ${eur(tot)}</p><p class="small">+${S.order.pts} pts crédités à l'expédition. La commande apparaît dans l'admin Shopify, canal « Application », comme une commande du site.</p><button class="bt dk full" data-after>Suivre ma commande</button></div>`);
+  S.cart = []; S.use = false;
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) { if (e.target.id === 'sheetBg') closeSheet(); return; }
+  const d = t.dataset;
+  if (d.jump) { const v = d.jump; if (v === 'product') { S.pid = 'core'; S.ci = 0; S.size = null; } if (v === 'cart' && !S.cart.length) { const p = P[0]; S.cart.push({ id: p.id, n: p.n, t: p.t, c: p.c[0][0], s: '42', p: p.p, q: 1, img: p.c[0][2] }); } go(v, v === 'product' ? 'shop' : undefined); document.getElementById('phone').scrollIntoView({ block: 'nearest' }); return; }
+  if (d.tab) { go(d.tab, d.tab); return; }
+  if (d.view) { go(d.view); return; }
+  if (d.open) { S.pid = d.open; S.ci = +(d.ci || 0); S.size = null; S.view = 'product'; render(); return; }
+  if (d.back !== undefined) { go(S.tab === 'product' ? 'shop' : S.tab, S.tab); return; }
+  if (d.cat) { S.cat = d.cat; render(true); return; }
+  if (d.ci !== undefined && t.closest('.colors')) { S.ci = +d.ci; render(true); return; }
+  if (d.size) { const p = P.find((x) => x.id === S.pid); if (p.out.includes(d.size)) { toast(`Taille ${d.size} épuisée : on vous prévient dès son retour.`); return; } S.size = d.size; render(true); return; }
+  if (d.add !== undefined) { const p = P.find((x) => x.id === S.pid); if (!S.size && p.s.length > 1) { toast(p.fmt ? 'Choisissez votre format.' : 'Choisissez votre taille.'); return; } const s = S.size || p.s[0], c = p.c[S.ci]; const ex = S.cart.find((l) => l.id === p.id && l.c === c[0] && l.s === s); if (ex) ex.q++; else S.cart.push({ id: p.id, n: p.n, t: p.t, c: c[0], s, p: p.p, q: 1, img: c[2] }); render(true); toast(`${p.n} ${c[0]} · ${s} ajouté au panier.`); return; }
+  if (d.q !== undefined) { const l = S.cart[+d.q]; l.q += +d.d; if (l.q <= 0) S.cart.splice(+d.q, 1); render(true); return; }
+  if (d.use !== undefined) { S.use = !S.use; render(true); return; }
+  if (d.checkout !== undefined) { payView(); return; }
+  if (d.pm) { S.pay = d.pm; payView(); return; }
+  if (d.confirm !== undefined) { done(); return; }
+  if (d.after !== undefined) { closeSheet(); go('account', 'account'); return; }
+  if (d.seg) { S.clubSeg = d.seg; render(true); return; }
+  if (d.redeem) { const pt = +d.redeem; if (S.pts >= pt) { S.pts -= pt; render(true); toast(`Code ${(REDEEM.find((r) => r[0] === pt) || [])[1]} € créé : il s'appliquera au prochain paiement.`); } return; }
+  if (d.copy) { try { navigator.clipboard.writeText(d.copy).then(() => toast('Code copié.'), () => toast('Code : ' + d.copy)); } catch (x) { toast('Code : ' + d.copy); } return; }
+  if (d.toast) { toast(d.toast); return; }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+$('earnTbl').innerHTML = EARN.map(([, t, d, v]) => `<tr><td><b>${t}</b><br><span class="small" style="font-size:13px">${d}</span></td><td>${v}</td></tr>`).join('');
+$('redeemTbl').innerHTML = REDEEM.map(([pt, e]) => `<tr><td>${pt.toLocaleString('fr-FR')} points</td><td>${e} €</td></tr>`).join('');
+$('lvls').innerHTML = TIERS.map(([t, s, l], i) => `<div class="lv ${i === 2 ? 'dk' : ''}"><h3>${t}<span>${s}</span></h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+render();
+}
+</script>
+</body>
+</html>
