@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timssan · Application & Club</title>
+<meta name="description" content="Maquette de l'application Timssan connectée à Shopify, du Club fidélité et parrainage (reprise de Loyoly), des e-mails Klaviyo, des notifications et de l'espace admin.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Sink;src:url("https://cdn.jsdelivr.net/gh/the-stue/font-@main/Sink.woff2") format("woff2");font-display:swap}
+:root{--bg:#FFFCF5;--ink:#0F2E4B;--ink2:#3d5670;--tint:#F3F1EA;--line:#C9CFD3;--card:#fff;--ok:#1f7a4d;--star:#00B67A;--pale:#d9e1e8;--mute:#b9c6d3;
+--f-t:Sink,"Arial Black",Impact,sans-serif;--f-l:"Barlow Condensed","Arial Narrow",sans-serif;--f-b:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;--f-s:"Luminaire Script",Yellowtail,cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-t);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.005em}
+p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.lab{font:600 13px/1 var(--f-l);text-transform:uppercase;letter-spacing:.16em;color:var(--ink2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,4vw)}
+.scr{font-family:var(--f-s);font-size:44px;line-height:.9;transform:rotate(-6deg);display:inline-block}
+.h2{font-size:clamp(40px,6vw,76px);margin-top:16px}
+.intro{max-width:42em;margin-top:22px;font-size:17px;color:var(--ink2)}
+.sample{font-size:11px;color:var(--ink2);text-align:center;padding:18px 18px 26px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px dashed var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:400 22px/1 var(--f-t);letter-spacing:.14em}
+.logo sup{font:600 9px var(--f-b);letter-spacing:0;margin-left:2px}
+.nav{display:flex;gap:20px;font-size:14px}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+@media(max-width:1000px){.nav{display:none}}
+.tag{font:600 12px/1 var(--f-l);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:7px 10px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="logo">TIMSSAN<sup>™</sup></span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#app">L'app</a><a href="#reprise">Reprise Loyoly</a><a href="#klaviyo">E-mails</a><a href="#push">Notifications</a><a href="#admin">Espace admin</a><a href="#qr">QR code</a>
+    </nav>
+    <span class="tag">Maquette · v2</span>
+  </div>
+</header>
+
+<style>
+.hero{padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:start}
+.hero h1{font-size:clamp(52px,8.4vw,118px)}
+.hero .scr{margin:-8px 0 0 18px;font-size:clamp(36px,4.4vw,56px)}
+.lead{font-size:18px;max-width:34em;margin-top:28px;color:var(--ink2)}
+.pts{display:grid;margin-top:32px;border-top:1px solid var(--line);max-width:560px}
+.pts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pts b{font:600 14px/1.4 var(--f-l);text-transform:uppercase;letter-spacing:.1em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.jump button{border:1px solid var(--ink);background:none;border-radius:999px;padding:10px 14px;font-size:14px;min-height:44px}
+.jump button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{font-size:13px;color:var(--ink2);margin-top:12px}
+.phone-col{position:sticky;top:84px}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.phone-col{justify-self:center;position:static}}
+</style>
+<section class="hero" id="app">
+  <div class="wrap">
+    <div>
+      <p class="lab">[ Application iOS & Android · Club fidélité ]</p>
+      <h1 style="margin-top:18px">L'app Timssan.<br>Le Club en poche.</h1>
+      <span class="scr">Built for everyday</span>
+      <p class="lead">Une application à l'image du nouveau site, branchée sur la boutique Shopify. Les clients achètent les vrais produits avec le paiement Shopify, et chaque commande arrive dans l'admin comme une commande du site. Le Club fidélité et parrainage reprend Loyoly à l'identique, sur le site comme dans l'app, sans que les membres perdent un seul point.</p>
+      <div class="pts">
+        <div><b>Catalogue</b><span>Produits, prix, stocks et couleurs lus en direct depuis Shopify.</span></div>
+        <div><b>Paiement</b><span>Checkout Shopify : carte, Apple Pay, Shop Pay, Alma 3×/4×.</span></div>
+        <div><b>Club</b><span>Même barème que Loyoly, soldes et codes repris, un seul compte site + app.</span></div>
+        <div><b>Relances</b><span>Points dans chaque e-mail Klaviyo, notifications push sur les drops et les offres.</span></div>
+        <div><b>Pilotage</b><span>Un espace admin simple pour Hassan : stats, notifications, validation des photos.</span></div>
+      </div>
+      <p class="lab" style="margin-top:34px">Essayer les écrans</p>
+      <div class="jump" id="jump"></div>
+      <p class="hint">Le téléphone est cliquable : choisissez une taille, ajoutez au panier, utilisez vos points, payez, puis ouvrez le Club.</p>
+    </div>
+    <div class="phone-col">
+      <div class="phone" id="phone" aria-label="Prototype de l'application Timssan">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="screen" id="screen"></div>
+        <nav class="tabs" id="tabs" aria-label="Menu de l'application"></nav>
+        <div class="sheet-bg" id="sheetBg"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Fenêtre"></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.phone{position:relative;width:390px;height:min(812px,max(660px,calc(100vh - 110px)));border-radius:54px;background:var(--bg);box-shadow:0 0 0 11px #10161d,0 0 0 12px #2b333c,0 40px 80px -30px rgba(15,46,75,.45);overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#10161d;z-index:9}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-top:54px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 6px 22px}
+.tabs button{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:500;color:var(--ink2);min-height:48px;position:relative}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=page] svg{stroke-width:2.1}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--ink);color:var(--bg);font-size:10px;font-weight:700;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+@media(max-width:460px){.phone{width:100%;height:760px;border-radius:40px;box-shadow:0 0 0 8px #10161d,0 30px 60px -30px rgba(15,46,75,.45)}}
+.ah{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 12px}
+.ah .logo{font-size:19px}
+.icb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%;position:relative}
+.icb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#c0392b;box-shadow:0 0 0 2px var(--bg)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 14px 9px 10px;font-size:13px;font-weight:600;min-height:40px}
+.pill i{min-width:20px;height:20px;border-radius:10px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font:700 11px var(--f-l);font-style:normal;padding:0 4px}
+.sec{padding:0 18px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.sh h3{font-size:26px}
+.sh button{background:none;border:0;font-size:13px;text-decoration:underline;min-height:44px}
+.drop{margin:4px 18px 0;background:var(--ink);color:var(--bg);border-radius:4px;display:grid;grid-template-columns:1fr 46%;overflow:hidden;min-height:250px}
+.drop .tx{padding:20px 0 20px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.drop h2{font-size:44px}.drop .lab{color:var(--mute)}
+.drop img{width:100%;height:100%;object-fit:contain;background:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:2px;background:var(--bg);color:var(--ink);font:600 14px/1 var(--f-l);letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-height:46px;text-decoration:none}
+.bt.dk{background:var(--ink);color:var(--bg)}
+.bt.full{width:100%;min-height:52px;font-size:15px}
+.bt.ln{background:none;border:1px solid var(--ink)}
+.bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;min-height:38px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .pc{flex:0 0 150px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:0 18px}
+.pc{background:none;border:0;padding:0;text-align:left;display:grid;gap:6px}
+.pc .im{position:relative;background:var(--card);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
+.pc img{width:88%;height:88%;object-fit:contain}
+.pc .sw{position:absolute;left:8px;bottom:8px;display:flex;gap:4px}
+.pc .sw i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px rgba(15,46,75,.25)}
+.fl{position:absolute;left:8px;top:8px;font:600 11px/1 var(--f-l);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 7px}
+.pc .nm{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.pc .nm b{font:400 15px/1.1 var(--f-t);letter-spacing:.02em}
+.pc .sb{font-size:12px;color:var(--ink2);line-height:1.3}
+.clubcard{margin:26px 18px 0;border:1px solid var(--ink);border-radius:4px;padding:16px;display:grid;gap:10px;background:var(--tint)}
+.bar{height:8px;background:#fff;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.small{font-size:12px;color:var(--ink2)}
+.stars{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.stars span{display:inline-flex;gap:2px}
+.stars span i{width:13px;height:13px;background:var(--star);display:grid;place-items:center}
+.stars span i::after{content:"";width:9px;height:9px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pd .gal{position:relative;background:#fff;aspect-ratio:1/1;display:grid;place-items:center}
+.pd .gal img{width:86%;height:86%;object-fit:contain}
+.back{position:absolute;top:10px;left:10px;background:var(--bg)!important}
+.pd .in{padding:18px;display:grid;gap:14px}
+.pd h2{font-size:46px}
+.pd .pr{display:flex;justify-content:space-between;align-items:center}
+.pd .pr b{font-size:18px;font-weight:600}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:40px;height:40px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.colors button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sizes button{min-height:46px;border:1px solid var(--line);background:#fff;border-radius:2px;font-weight:600;font-size:14px}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sizes button.x{color:#8796a3;text-decoration:line-through;background:var(--tint)}
+.earn{display:flex;align-items:center;gap:10px;background:var(--tint);padding:12px;border-radius:4px;font-size:13px}
+.earn i{flex:none;min-width:34px;height:30px;border-radius:15px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 12px var(--f-l);font-style:normal;padding:0 6px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:11px;text-align:center}
+.perks div{padding:10px 4px}.perks div+div{border-left:1px dashed var(--line)}
+.perks b{display:block;font-size:12px}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .im{background:#fff;aspect-ratio:3/4;display:grid;place-items:center}
+.line img{width:90%;height:90%;object-fit:contain}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;margin-top:6px}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:16px}
+.qty span{min-width:22px;text-align:center;font-size:13px}
+.tot{display:grid;gap:8px;padding:16px 0;font-size:14px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font-size:17px;font-weight:700;border-top:1px solid var(--line);padding-top:10px}
+.reward{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--ink);padding:12px;border-radius:4px;font-size:13px}
+.sw2{position:relative;width:48px;height:28px;flex:none;border-radius:14px;border:0;background:var(--line)}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw2[aria-checked=true]{background:var(--ink)}
+.sw2[aria-checked=true]::after{transform:translateX(20px)}
+.empty{text-align:center;padding:60px 18px;display:grid;gap:14px;justify-items:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(15,46,75,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 30px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.pay{display:grid;gap:10px;margin-top:14px}
+.pay button{min-height:52px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.pay button.blk{background:#111;color:#fff;border-color:#111;justify-content:center}
+.pay button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.secure{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:12px}
+.secure svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.ok{display:grid;justify-items:center;text-align:center;gap:12px;padding:20px 0}
+.ok .ck{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.ok .ck svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4}
+.mcard{margin:4px 18px 0;background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;display:grid;gap:16px;position:relative;overflow:hidden}
+.mcard::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border:1px solid rgba(255,252,245,.18);border-radius:50%}
+.mcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mcard .big{font:400 60px/.9 var(--f-t)}
+.mcard .lab{color:var(--mute)}
+.mcard .bar{background:rgba(255,252,245,.18);box-shadow:none}.mcard .bar i{background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 18px 0;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;min-height:44px;font-size:13px;font-weight:600}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;padding:0 18px}
+.it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.ic svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.it small{display:block;font-size:12px;color:var(--ink2)}
+.it .v{font:700 15px var(--f-l);letter-spacing:.04em;white-space:nowrap}
+.go{border:1px solid var(--ink);background:none;border-radius:2px;min-height:38px;padding:0 10px;font:600 13px var(--f-l);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.done{font-size:12px;color:var(--ok);font-weight:600;white-space:nowrap}
+.wait{font-size:12px;color:#8a5f00;font-weight:600;white-space:nowrap}
+.ref{margin:0 18px;background:var(--tint);border-radius:6px;padding:20px;display:grid;gap:14px;text-align:center}
+.ref h2{font-size:40px}
+.code{display:flex;border:1px dashed var(--ink);border-radius:4px;background:#fff}
+.code span{flex:1;display:grid;place-items:center;font:700 20px var(--f-l);letter-spacing:.2em}
+.code button{border:0;border-left:1px dashed var(--ink);background:none;min-height:52px;padding:0 16px;font:600 13px var(--f-l);letter-spacing:.12em;text-transform:uppercase}
+.steps{display:grid;padding:0 18px}
+.steps div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps b{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:700 15px var(--f-l)}
+.st{font-size:12px;font-weight:600;padding:5px 8px;border-radius:2px;background:var(--tint);white-space:nowrap}
+.st.ok2{background:#e3f1e8;color:var(--ok)}
+.ord{border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:8px;font-size:13px;background:#fff}
+.ord .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.track i{height:4px;background:var(--line);border-radius:2px}.track i.on{background:var(--ink)}
+.nt{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.nt time{display:block;font-size:11px;color:var(--ink2);margin-top:2px}
+.nt.new b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c0392b;margin-left:6px;vertical-align:middle}
+.toast{position:absolute;left:18px;right:18px;bottom:96px;z-index:40;background:var(--ink);color:var(--bg);border-radius:6px;padding:12px 14px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.drop-zone{border:1px dashed var(--ink);border-radius:6px;padding:26px 16px;display:grid;gap:8px;justify-items:center;text-align:center;background:var(--tint);margin-top:14px}
+.drop-zone svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.4}
+</style>
+
+<style>
+.club{padding:84px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font:600 13px var(--f-l);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:0 0 10px;border-bottom:1px solid var(--ink)}
+.tbl td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{text-align:right;font:700 17px var(--f-l);letter-spacing:.04em;white-space:nowrap;padding-left:12px}
+.mig{display:grid;border-top:1px solid var(--ink)}
+.mig div{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.mig b.n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 18px var(--f-l)}
+.mig h3{font-size:24px;margin-bottom:6px}
+.mig p{font-size:15px;color:var(--ink2)}
+.kept{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.kept div{padding:22px 22px 0 0;display:grid;gap:8px;align-content:start}
+.kept div+div{padding-left:22px;border-left:1px solid var(--line)}
+.kept b{font:400 40px/1 var(--f-t)}
+.kept p{font-size:15px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2);margin-top:14px}
+@media(max-width:860px){.kept{grid-template-columns:1fr 1fr}.kept div:nth-child(3){padding-left:0;border-left:0}.kept div{padding-bottom:20px}}
+@media(max-width:520px){.kept{grid-template-columns:1fr}.kept div,.kept div+div{padding-left:0;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="club" id="reprise">
+  <div class="wrap">
+    <p class="lab">[ Le Club Timssan · reprise de Loyoly ]</p>
+    <h2 class="h2">Aucun point perdu.<br>Aucune coupure.</h2>
+    <p class="intro">Le nouveau Club reprend le concept et le barème de Loyoly à l'identique. Chaque membre retrouve son solde, son code de parrainage et ses récompenses déjà débloquées, sur le site comme dans l'app. Pour lui, rien ne s'arrête : seule la vitrine change.</p>
+    <div class="cols">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Gagner des points · comme aujourd'hui</th><th style="text-align:right">Points</th></tr></thead>
+          <tbody id="earnTbl"></tbody>
+        </table>
+        <table class="tbl" style="margin-top:36px">
+          <thead><tr><th>Utiliser ses points · comme aujourd'hui</th><th style="text-align:right">Points</th></tr></thead>
+          <tbody id="redeemTbl"></tbody>
+        </table>
+        <p class="note">Barème relevé sur la page Espace membres actuelle (Loyoly). Chaque récompense devient un code de réduction Shopify unique, appliqué au paiement.</p>
+      </div>
+      <div>
+        <p class="lab" style="margin-bottom:16px">La bascule, en 4 étapes</p>
+        <div class="mig">
+          <div><b class="n">1</b><span><h3>Export Loyoly</h3><p>Tous les membres : solde de points, historique, code et lien de parrainage, filleuls, récompenses débloquées mais pas encore utilisées.</p></span></div>
+          <div><b class="n">2</b><span><h3>Import dans Shopify</h3><p>Chaque solde est posé sur la fiche client Shopify correspondante, par adresse e-mail. Contrôle ligne à ligne : même total de points avant et après.</p></span></div>
+          <div><b class="n">3</b><span><h3>Bascule le même jour</h3><p>On fige Loyoly, on importe les derniers mouvements et on active le nouveau Club dans la foulée. Les codes promo déjà générés restent valables.</p></span></div>
+          <div><b class="n">4</b><span><h3>On prévient les membres</h3><p>Un e-mail Klaviyo : « Votre Club évolue, vos 340 points sont bien là », avec le lien vers l'app.</p></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kept">
+      <div><span class="lab">Parrainage · le filleul</span><b>15 € offerts</b><p>sur sa première commande, avec le lien ou le code de son parrain.</p></div>
+      <div><span class="lab">Parrainage · le parrain</span><b>15 € reçus</b><p>en remerciement, dès que la commande du filleul est validée.</p></div>
+      <div><span class="lab">Photos & vidéos</span><b>30 à 75 pts</b><p>Le client envoie sa photo ou sa vidéo depuis l'app, Hassan valide en un clic, les points tombent.</p></div>
+      <div><span class="lab">Codes de parrainage</span><b>Conservés</b><p>Les liens déjà partagés continuent de fonctionner après la bascule.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--ink);color:var(--bg);padding:84px 0}
+.band .lab{color:var(--mute)}
+.band .intro{color:var(--pale)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid rgba(255,252,245,.25)}
+.flow div{padding:22px 22px 26px 0;display:grid;gap:10px;align-content:start}
+.flow div+div{padding-left:22px;border-left:1px solid rgba(255,252,245,.25)}
+.flow b{font:400 26px/1 var(--f-t);text-transform:uppercase}
+.flow .n{font:600 13px var(--f-l);letter-spacing:.16em;color:var(--mute)}
+.flow p{font-size:15px;color:var(--pale)}
+.keep{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.keep span{border:1px solid rgba(255,252,245,.45);padding:9px 14px;border-radius:999px;font-size:14px}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(3){padding-left:0;border-left:0}.flow div:nth-child(n+3){border-top:1px solid rgba(255,252,245,.25)}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.flow div,.flow div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,252,245,.25)}}
+</style>
+<section class="band" id="shopify">
+  <div class="wrap">
+    <p class="lab">[ Connexion Shopify ]</p>
+    <h2 class="h2">Une seule boutique.<br>Deux vitrines.</h2>
+    <p class="intro">L'app ne copie pas la boutique, elle la lit. Un produit ajouté, un prix modifié ou une taille épuisée dans Shopify apparaît aussitôt dans l'app. Rien à ressaisir, rien à gérer en double.</p>
+    <div class="flow">
+      <div><span class="n">Étape 1</span><b>Catalogue en direct</b><p>Collections, produits, couleurs, tailles, stocks, promos et labels « Drop » viennent de Shopify.</p></div>
+      <div><span class="n">Étape 2</span><b>Panier Shopify</b><p>Codes promo, livraison offerte et règles de la boutique s'appliquent tels quels.</p></div>
+      <div><span class="n">Étape 3</span><b>Paiement Shopify</b><p>Checkout sécurisé Shopify, avec les moyens de paiement déjà actifs sur le site.</p></div>
+      <div><span class="n">Étape 4</span><b>Commande normale</b><p>La commande tombe dans l'admin Shopify, canal « Application ». Facture, e-mails et préparation ne changent pas.</p></div>
+    </div>
+    <div class="keep"><span class="lab" style="margin-right:6px">On garde</span><span>Avis Loox</span><span>Klaviyo</span><span>Alertes retour en stock</span><span>Alma 3× / 4×</span><span>Facture automatique</span><span>Trustpilot</span></div>
+  </div>
+</section>
+
+<style>
+.kl{padding:84px 0}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;margin-top:44px;align-items:start}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}}
+.how{display:grid;border-top:1px solid var(--ink)}
+.how div{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.how b{font:600 15px var(--f-l);letter-spacing:.1em;text-transform:uppercase}
+.how p{font-size:15px;color:var(--ink2)}
+.how code{font-size:13px;background:var(--tint);padding:2px 6px;border-radius:3px}
+.mail{background:#ECEAE3;padding:28px;border-radius:10px}
+.mail .env{max-width:520px;margin:0 auto;background:#fff;box-shadow:0 20px 50px -30px rgba(15,46,75,.5)}
+.mhead{padding:22px;text-align:center;border-bottom:1px solid #eee}
+.mbody{padding:28px 30px;display:grid;gap:14px}
+.mbody h3{font-size:34px}
+.mbody p{font-size:14px;color:#44566a}
+.mprod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mprod span{background:#F6F5F1;aspect-ratio:3/4;display:grid;place-items:center}
+.mprod img{width:86%;height:86%;object-fit:contain}
+.mfoot{background:var(--ink);color:var(--bg);padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.mfoot .big{font:400 40px/.9 var(--f-t)}
+.mfoot .lab{color:var(--mute)}
+.mfoot .bar{background:rgba(255,252,245,.2);box-shadow:none;margin:10px 0 8px}.mfoot .bar i{background:var(--bg)}
+.mfoot small{font-size:12px;color:var(--pale)}
+.mfoot a{display:inline-block;margin-top:10px;font:600 12px var(--f-l);letter-spacing:.12em;text-transform:uppercase;color:var(--bg)}
+.qrmini{width:84px;background:#fff;color:var(--ink);padding:7px;border-radius:4px;display:grid;gap:4px;text-align:center;font:600 10px/1.1 var(--f-l);letter-spacing:.06em;text-transform:uppercase}
+.qrmini svg{width:100%;display:block}
+.mlegal{padding:14px;text-align:center;font-size:11px;color:#6f7d8a}
+.mtab{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.mtab button{border:1px solid var(--ink);background:none;border-radius:999px;padding:0 14px;min-height:40px;font-size:13px}
+.mtab button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:520px){.mail{padding:12px}.mbody{padding:20px}.mfoot{padding:18px}}
+</style>
+<section class="kl" id="klaviyo">
+  <div class="wrap">
+    <p class="lab">[ E-mails Klaviyo ]</p>
+    <h2 class="h2">Les points en bas<br>de chaque e-mail.</h2>
+    <p class="intro">Chaque e-mail envoyé par Klaviyo à un membre du Club se termine par son solde à jour, sa prochaine récompense et le QR code de l'app : newsletters, relances panier, alertes retour en stock, e-mails de bienvenue.</p>
+    <div class="kgrid">
+      <div class="how">
+        <div><b>Toujours à jour</b><p>À chaque mouvement de points, le Club met à jour le profil Klaviyo du client : solde, prochaine récompense, code de parrainage.</p></div>
+        <div><b>Un seul bloc pour tout</b><p>Un bloc « Club » commun est ajouté en pied de tous les modèles. Il ne s'affiche que pour les membres : les autres voient une invitation à rejoindre le Club.</p></div>
+        <div><b>Des relances qui ciblent</b><p>Segments prêts : « à quelques points d'une récompense », « récompense débloquée non utilisée », « parrain actif », « n'a pas encore l'app ».</p></div>
+        <div><b>Pour l'équipe technique</b><p>Propriétés de profil <code>club_points</code>, <code>club_next_reward</code>, <code>club_referral_code</code>, lues dans le bloc avec les variables Klaviyo.</p></div>
+      </div>
+      <div class="mail">
+        <div class="mtab" role="group" aria-label="Aperçu du bas d'e-mail"><button data-mail="m" aria-pressed="true">Membre du Club</button><button data-mail="n" aria-pressed="false">Pas encore membre</button></div>
+        <div class="env">
+          <div class="mhead"><span class="logo" style="font-size:20px">TIMSSAN<sup>™</sup></span></div>
+          <div class="mbody">
+            <p class="lab">[ Nouveau drop ]</p>
+            <h3>Duneo est arrivé.</h3>
+            <p>Le jogpant denim vintage, en avant-première pour vous. Les tailles partent vite.</p>
+            <div class="mprod"><span><img src="https://cdn.shopify.com/s/files/1/0454/2693/3911/files/jogpantduneo.png?width=300" alt="DUNEO"></span><span><img src="https://cdn.shopify.com/s/files/1/0454/2693/3911/files/jogpant-homme-core-amande-fantome.jpg?width=300" alt="CORE Amande"></span><span><img src="https://cdn.shopify.com/s/files/1/0454/2693/3911/files/jogpant_Nuby_flottant.png?width=300" alt="NUBY"></span></div>
+            <span class="bt dk" style="justify-self:start">Découvrir</span>
+          </div>
+          <div class="mfoot" id="mfoot"></div>
+          <p class="mlegal">Vous recevez cet e-mail car vous êtes inscrit à la newsletter Timssan. Se désinscrire.</p>
+        </div>
+        <p class="sample" style="padding-bottom:0">Exemple d'e-mail : client fictif.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.push{background:var(--tint);padding:84px 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;margin-top:44px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+.trig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trig div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:6px;align-content:start}
+.trig b{font:400 20px/1.05 var(--f-t);text-transform:uppercase}
+.trig p{font-size:14px;color:var(--ink2)}
+.trig .k{font:600 12px var(--f-l);letter-spacing:.12em;text-transform:uppercase;color:var(--ok)}
+.trig .k.m{color:var(--ink2)}
+@media(max-width:560px){.trig{grid-template-columns:1fr}}
+.lock{background:linear-gradient(160deg,#1b3a57,#0b1f33);border-radius:36px;padding:56px 16px 30px;display:grid;gap:10px;max-width:380px;margin:0 auto;box-shadow:0 0 0 9px #10161d}
+.lock .clock{color:#fff;text-align:center;font:300 64px/1 var(--f-b);margin-bottom:4px}
+.lock .date{color:#d6dee6;text-align:center;font-size:15px;margin-bottom:16px}
+.pn{background:rgba(255,255,255,.9);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:38px 1fr;gap:10px;font-size:13px;color:#111}
+.pn .ai{width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:400 13px var(--f-t);letter-spacing:.04em}
+.pn b{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.pn b span{font-weight:400;color:#555;font-size:12px;white-space:nowrap}
+</style>
+<section class="push" id="push">
+  <div class="wrap">
+    <p class="lab">[ Notifications push ]</p>
+    <h2 class="h2">Le bon message,<br>au bon moment.</h2>
+    <p class="intro">Les notifications ramènent le client dans l'app sans passer par sa boîte mail. Certaines partent toutes seules à partir de Shopify, d'autres sont envoyées par Hassan en deux clics.</p>
+    <div class="pgrid">
+      <div class="trig" id="trig"></div>
+      <div>
+        <div class="lock" aria-label="Exemple d'écran verrouillé avec des notifications Timssan">
+          <div class="clock">9:41</div><div class="date">samedi 9 janvier</div>
+          <div id="lockN" style="display:grid;gap:10px"></div>
+        </div>
+        <p class="sample">Exemples de notifications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.adm{padding:84px 0}
+.browser{margin-top:44px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,46,75,.5)}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+.bbar i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.bbar span{margin-left:10px;font-size:12px;color:var(--ink2);background:var(--tint);padding:4px 12px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:620px}
+.side{background:var(--ink);color:var(--bg);padding:22px 14px;display:grid;align-content:start;gap:4px}
+.side .logo{font-size:17px;padding:0 10px 18px}
+.side button{background:none;border:0;color:var(--pale);text-align:left;padding:0 12px;min-height:44px;border-radius:6px;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.side button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.side button[aria-current=page]{background:rgba(255,252,245,.12);color:#fff}
+.side .who{margin-top:24px;padding:12px;border-top:1px solid rgba(255,252,245,.15);font-size:12px;color:var(--mute)}
+.main{padding:26px 28px;background:var(--bg);display:grid;gap:20px;align-content:start}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mh h3{font-size:34px}
+.per{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.per button{border:0;background:none;min-height:40px;padding:0 12px;font-size:13px}
+.per button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:6px}
+.kpi span{font-size:13px;color:var(--ink2)}
+.kpi b{font:700 30px/1 var(--f-l);letter-spacing:.02em}
+.kpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;align-content:start}
+.pane h4{margin:0;font:600 14px var(--f-l);letter-spacing:.12em;text-transform:uppercase}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:150px;gap:6px;border-bottom:1px solid var(--line)}
+.bars span{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%}
+.bars i{display:block;background:var(--ink);border-radius:3px 3px 0 0}
+.bars i.s{background:#b9c6d3}
+.bx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:11px;color:var(--ink2);text-align:center}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:10px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:13px}
+.rw .bar{grid-column:1/-1;height:6px}
+.funnel{display:grid;gap:8px}
+.fn{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13px}
+.fn div{height:22px;background:var(--tint);border-radius:3px;overflow:hidden}
+.fn div i{display:block;height:100%;background:var(--ink)}
+.fn b{text-align:right;font:700 14px var(--f-l)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 12px;font-size:16px;min-height:44px;font-weight:400;width:100%}
+.form textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{background:linear-gradient(160deg,#1b3a57,#0b1f33);border-radius:16px;padding:22px 14px;display:grid;gap:10px}
+.tbl2{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+.tbl2 th{text-align:left;font:600 12px var(--f-l);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);padding:12px;border-bottom:1px solid var(--line);background:var(--tint);white-space:nowrap}
+.tbl2 td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl2 td.n{text-align:right;font:700 15px var(--f-l)}
+.ugc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ug{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid}
+.ug .ph{aspect-ratio:4/5;background:#F6F5F1;display:grid;place-items:center;position:relative}
+.ug .ph img{width:80%;height:80%;object-fit:contain}
+.ug .ph span{position:absolute;left:8px;top:8px;font:600 11px var(--f-l);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:4px 7px}
+.ug .in{padding:12px;display:grid;gap:8px;font-size:13px}
+.ug .act{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ug .act button{min-height:44px;border-radius:4px;border:1px solid var(--ink);background:none;font:600 13px var(--f-l);letter-spacing:.08em;text-transform:uppercase}
+.ug .act button.y{background:var(--ink);color:var(--bg)}
+.au{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.au small{display:block;font-size:12px;color:var(--ink2)}
+.tblw{overflow-x:auto}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.ugc{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.aw{grid-template-columns:1fr}.side{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;align-items:center;padding:10px}.side .logo,.side .who{display:none}.main{padding:18px}.row2{grid-template-columns:1fr}.ugc{grid-template-columns:1fr}.fn{grid-template-columns:96px minmax(0,1fr) 48px}}
+</style>
+<section class="adm" id="admin">
+  <div class="wrap">
+    <p class="lab">[ Espace admin · pour Hassan ]</p>
+    <h2 class="h2">Tout suivre.<br>Sans rien ressaisir.</h2>
+    <p class="intro">Un espace simple, connecté à Shopify. Les produits, les commandes et les clients viennent de la boutique. Hassan n'y fait que l'essentiel : regarder les chiffres, envoyer une notification, valider les photos des clients.</p>
+    <div class="browser" aria-label="Aperçu de l'espace admin">
+      <div class="bbar"><i></i><i></i><i></i><span>admin.timssan.com</span></div>
+      <div class="aw">
+        <nav class="side" id="side" aria-label="Menu admin"></nav>
+        <div class="main" id="amain"></div>
+      </div>
+    </div>
+    <p class="sample">Chiffres et clients d'exemple, pour montrer ce que l'espace suivra.</p>
+  </div>
+</section>
+
+<style>
+.qr{background:var(--ink);color:var(--bg);padding:84px 0}
+.qr .lab{color:var(--mute)}.qr .intro{color:var(--pale)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:44px}
+@media(max-width:900px){.qgrid{grid-template-columns:1fr}}
+.qcard{background:var(--bg);color:var(--ink);border-radius:10px;padding:28px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.qcard .qbox{background:#fff;padding:12px;border-radius:6px;border:1px solid var(--line)}
+.qcard .qbox svg{width:100%;display:block;color:var(--ink)}
+.qcard h3{font-size:32px}
+.qcard ul{margin:12px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.stores{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stores span{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600}
+.where{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;align-items:center}
+.where span{border:1px solid rgba(255,252,245,.45);padding:9px 14px;border-radius:999px;font-size:14px}
+@media(max-width:520px){.qcard{grid-template-columns:1fr;justify-items:start;padding:22px}.qcard .qbox{width:150px}}
+</style>
+<section class="qr" id="qr">
+  <div class="wrap">
+    <p class="lab">[ QR code d'installation ]</p>
+    <h2 class="h2">Scanner,<br>installer, profiter.</h2>
+    <p class="intro">Un seul QR code mène vers la bonne boutique d'applications selon le téléphone. Il est toujours accompagné des avantages de l'app, pour donner une vraie raison de l'installer.</p>
+    <div class="qgrid">
+      <div class="qcard">
+        <div class="qbox" id="qr1"></div>
+        <div><p class="lab">Sur le site · Espace membres et bas de page</p><h3 style="margin-top:10px">L'app Timssan</h3>
+          <ul><li>Les drops en avant-première</li><li>Vos points et récompenses en un coup d'œil</li><li>Paiement en un geste avec Apple Pay</li><li>Le suivi de vos colis</li></ul>
+          <div class="stores"><span>App Store</span><span>Google Play</span></div></div>
+      </div>
+      <div class="qcard">
+        <div class="qbox" id="qr2"></div>
+        <div><p class="lab">Dans les e-mails Klaviyo · sous le bloc Club</p><h3 style="margin-top:10px">Vos points vous suivent</h3>
+          <ul><li>Le même compte que sur le site</li><li>Une notification dès qu'une récompense est débloquée</li><li>Parrainez un proche depuis votre téléphone</li></ul>
+          <div class="stores"><span>App Store</span><span>Google Play</span></div></div>
+      </div>
+    </div>
+    <div class="where"><span class="lab" style="margin-right:6px">Aussi sur</span><span>Page Espace membres</span><span>Pied de page du site</span><span>Page de confirmation de commande</span><span>Carte glissée dans les colis</span></div>
+    <p class="sample" style="color:var(--mute)">QR code d'exemple, vers une page timssan.com/pages/app à créer.</p>
+  </div>
+</section>
+
+<style>
+.site{padding:84px 0}
+.shd{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px dashed var(--line);font-size:13px;gap:16px;flex-wrap:wrap;background:var(--bg)}
+.shd nav{display:flex;gap:18px;flex-wrap:wrap}
+.shd .cur{border-bottom:1px solid var(--ink)}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;padding:40px 28px;background:var(--bg)}
+.sbody h3{font-size:clamp(40px,5vw,64px)}
+.scard{background:var(--ink);color:var(--bg);border-radius:12px;padding:24px;display:grid;gap:14px}
+.scard .big{font:400 64px/.9 var(--f-t)}
+.scard .lab{color:var(--mute)}
+.scard .bar{background:rgba(255,252,245,.2);box-shadow:none}.scard .bar i{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sgrid div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:4px;font-size:13px}
+.sgrid b{font:700 20px var(--f-l)}
+.float{display:flex;justify-content:flex-end;padding:0 28px 18px;background:var(--bg)}
+.fbtn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 18px 12px 12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px -10px rgba(15,46,75,.6)}
+.fbtn i{min-width:28px;height:28px;border-radius:14px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font:700 12px var(--f-l);font-style:normal;padding:0 5px}
+@media(max-width:900px){.sbody{grid-template-columns:1fr}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}.float{justify-content:flex-start}.sbody{padding:28px 18px}.shd{padding:14px 18px}}
+</style>
+<section class="site" id="site">
+  <div class="wrap">
+    <p class="lab">[ Sur le site · Espace membres ]</p>
+    <h2 class="h2">Le même Club<br>sur timssan.com.</h2>
+    <p class="intro">La page « Espace membres », qui charge aujourd'hui Loyoly, devient une vraie page du thème : même DA, chargement immédiat sur mobile, et un bouton Club discret sur toutes les pages.</p>
+    <div class="browser" aria-label="Aperçu de la page Espace membres sur le site">
+      <div class="bbar"><i></i><i></i><i></i><span>timssan.com/pages/fidelite-parrainage</span></div>
+      <div class="shd"><span class="logo" style="font-size:18px">TIMSSAN<sup>™</sup></span><nav><span>Pantalons</span><span>Bermudas longs</span><span>Hauts</span><span>Le Parfum</span><span class="cur">Espace membres</span></nav><span>Panier [ 1 ]</span></div>
+      <div class="sbody">
+        <div style="display:grid;gap:18px;align-content:start">
+          <p class="lab">[ Le Club Timssan ]</p>
+          <h3>Bonjour Yanis.</h3>
+          <p style="color:var(--ink2)">Plus que 10 points avant votre code −20 %. Votre code −15 % est déjà disponible.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="bt dk">Mes récompenses</span><span class="bt ln">Parrainer un proche</span></div>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div class="scard">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><p class="lab">Solde</p><div class="big">340 pts</div></div><span class="lab" style="border:1px solid rgba(255,252,245,.5);padding:7px 9px">Membre</span></div>
+            <div class="bar"><i style="width:97%"></i></div>
+            <p style="font-size:13px;color:var(--pale)">340 / 350 pts · prochaine récompense : code −20 %</p>
+          </div>
+          <div class="sgrid"><div><span class="small">Commandes</span><b>4</b></div><div><span class="small">Filleuls</span><b>2</b></div><div><span class="small">Récompenses</span><b>1 dispo</b></div></div>
+        </div>
+      </div>
+      <div class="float"><span class="fbtn"><i>340</i>Le Club</span></div>
+    </div>
+    <p class="sample">Données d'exemple : client fictif.</p>
+  </div>
+</section>
+
+<style>
+.foot{padding:40px 0 48px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer class="foot">
+  <div class="wrap"><span>Maquette de présentation · les produits viennent de la boutique, les clients et les chiffres sont fictifs.</span><span>Les Monsieurs by Monsieur.H</span></div>
+</footer>
+
+<script>
+{
+const QR = '<svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code pour installer l’app Timssan"><path fill="currentColor" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM9,0h1v1h-1zM11,0h1v1h-1zM15,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM19,0h1v1h-1zM20,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM12,1h1v1h-1zM20,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM19,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM10,8h1v1h-1zM11,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM28,9h1v1h-1zM0,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM18,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM0,12h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM0,13h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM28,13h1v1h-1zM0,14h1v1h-1zM1,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM18,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM1,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM27,15h1v1h-1zM0,16h1v1h-1zM6,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM23,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM0,17h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM4,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM28,17h1v1h-1zM0,18h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM26,18h1v1h-1zM0,19h1v1h-1zM9,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM0,20h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM16,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM14,27h1v1h-1zM16,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM23,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1z"/></svg>';
+const IMG = 'https://cdn.shopify.com/s/files/1/0454/2693/3911/files/';
+const im = (f, w = 600) => IMG + f + '?width=' + w;
+const SZ = ['38', '40', '42', '44', '46'];
+const P = [
+  { id: 'core', n: 'CORE', t: 'Jogpant denim', p: 89, r: 12, cat: 'denim', c: [['Amande', '#A9AE8A', 'jogpant-homme-core-amande-fantome.jpg'], ['Bleu glacier', '#C7D4E1', 'jogpant-homme-core-bleu-glacier-fantome-v2.jpg'], ['Gris clair', '#C4C5C2', 'jogpant-homme-core-gris-clair-fantome.jpg']], s: SZ, out: ['46'] },
+  { id: 'dark', n: 'DARK', t: 'Jogpant denim · Stone', p: 89, r: 66, cat: 'denim', c: [['Noir', '#24262A', 'dark_800fa4bb-f8d6-4247-b5d7-01e0cec905eb.png']], s: SZ, out: [] },
+  { id: 'alto', n: 'ALTO', t: 'Jogpant', p: 89, cat: 'jog', c: [['Marine', '#1E2C44', 'jogpant_marine.png'], ['Gris', '#8C8F93', 'jogpant_gris.png'], ['Kaki', '#6E6A4C', 'jogpant_duneo_1.png']], s: SZ, out: ['38'] },
+  { id: 'duneo', n: 'DUNEO', t: 'Jogpant denim', p: 89, cat: 'denim', drop: 'Drop · bientôt', c: [['Bleu', '#5B7898', 'jogpantduneo.png']], s: SZ, out: SZ },
+  { id: 'nuby', n: 'NUBY', t: 'Jogpant', p: 89, cat: 'jog', c: [['Noir', '#1D1E21', 'jogpant_Nuby_flottant.png']], s: SZ, out: [] },
+  { id: 'elvi', n: 'ELVI', t: 'Jogpant denim', p: 89, cat: 'denim', c: [['Gris stone', '#9A9A97', 'jogpant_elvi.png']], s: SZ, out: [] },
+  { id: 'tee', n: 'BUILT 280', t: 'T-shirt', p: 29, cat: 'hauts', c: [['Blanc', '#F4F3EF', 'tshirt_homme_blanc.png'], ['Noir', '#1D1E21', 'tshirt_homme_noir.png']], s: ['S', 'M', 'L', 'XL', 'XXL'], out: [] },
+  { id: 'p2209', n: '22.09', t: 'Eau de parfum', p: 125, cat: 'parfum', c: [['100 ml', '#557067', 'Parfum_22.09_peche_safran_et_ambre.png']], s: ['100 ml'], out: [], fmt: true }
+];
+const CATS = [['all', 'Tout'], ['jog', 'Jogpants'], ['denim', 'Denim'], ['hauts', 'Hauts'], ['parfum', 'Le Parfum']];
+/* Barème Loyoly actuel, repris à l'identique */
+const EARN = [
+  ['bag', 'Réaliser un achat', 'À chaque commande', 1, 'auto'],
+  ['user', 'Créer un compte client', 'Une fois', 10, 'done'],
+  ['star', 'Déposer un avis Trustpilot', 'Après livraison', 25, 'link'],
+  ['mail', "S'inscrire à la newsletter", 'Une fois', 15, 'done'],
+  ['insta', "S'abonner à Instagram", '@timssan', 10, 'link'],
+  ['cam', 'Réaliser une photo portée', "Validée par l'équipe", 30, 'up'],
+  ['vid', 'Réaliser une vidéo', "Validée par l'équipe", 50, 'up'],
+  ['vid', 'Créer un avis vidéo', "Validé par l'équipe", 75, 'up']
+];
+const REDEEM = [[200, 15], [350, 20], [500, 25]];
+const ICO = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  shop: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  club: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  cam: '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+  vid: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  gift: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
+  insta: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8"/>',
+  ref: '<circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.8-3 3-4.6 5.5-4.6S12.7 17 13.5 20M13 16c1-.8 2.4-1.2 4-1.2 2.5 0 4.6 1.6 5.4 4.6"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/>',
+  up: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  hist: '<path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  send: '<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.6 3.6-5.5 6.5-5.5s5.5 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/>',
+  cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+const $ = (id) => document.getElementById(id);
+
+const S = { tab: 'home', view: 'home', cat: 'all', pid: 'core', ci: 0, size: null, cart: [], pts: 340, use: false, seg: 'gagner', sent: {}, order: null, pay: 'apple', codes: [], unread: 2, admin: 'dash', per: '30', ugc: {}, mail: 'm' };
+const screen = $('screen');
+const nextR = () => REDEEM.find((r) => r[0] > S.pts) || null;
+const bestR = () => [...REDEEM].reverse().find((r) => r[0] <= S.pts) || null;
+
+const card = (p, i = 0) => `<button class="pc" data-open="${p.id}" data-ci="${i}">
+  <span class="im">${p.drop ? `<span class="fl">${p.drop}</span>` : ''}<img src="${im(p.c[i][2], 400)}" alt="${p.n} ${p.t} ${p.c[i][0]}" loading="lazy">
+  ${p.c.length > 1 ? `<span class="sw">${p.c.map((c) => `<i style="background:${c[1]}"></i>`).join('')}</span>` : ''}</span>
+  <span class="nm"><b>${p.n}</b><span>${eur(p.p)}</span></span>
+  <span class="sb">${p.t} · ${p.c[i][0]}</span></button>`;
+
+function progress() {
+  const n = nextR();
+  if (!n) return { w: 100, txt: 'Toutes les récompenses sont débloquées' };
+  return { w: Math.min(100, S.pts / n[0] * 100), txt: `Encore ${n[0] - S.pts} pts pour le code −${n[1]} %` };
+}
+
+const NOTIFS = [
+  ['tag', 'Nouveau drop : DUNEO', 'Les membres du Club le voient en premier. Tailles limitées.', 'Il y a 2 h', 1],
+  ['gift', 'Récompense disponible', 'Votre code −15 % vous attend dans le Club.', 'Hier', 1],
+  ['truck', 'Votre colis est en route', 'Commande #4821 · livraison prévue demain.', 'Lun.', 0],
+  ['box', 'Retour en stock : CORE Amande 42', 'Votre taille est de nouveau disponible.', '12 déc.', 0],
+  ['star', '−20 % ce week-end', "Sur toute la collection denim, jusqu'à dimanche minuit.", '6 déc.', 0]
+];
+
+const V = {
+  home() {
+    const g = progress();
+    return `<div class="ah"><span class="logo">TIMSSAN<sup>™</sup></span><span style="display:flex;gap:2px;align-items:center"><button class="pill" data-tab="club"><i>${S.pts}</i>Le Club</button><button class="icb" aria-label="Notifications" data-view="notifs">${svg('bell')}${S.unread ? '<span class="dot"></span>' : ''}</button></span></div>
+    <div class="drop"><div class="tx"><div><p class="lab">[ Nouveau drop ]</p><h2 style="margin-top:10px">Duneo</h2><p style="font-size:13px;color:var(--pale);margin-top:8px">Jogpant denim vintage. Les membres du Club sont prévenus en premier.</p></div><button class="bt" data-open="duneo">Être prévenu</button></div><img src="${im('jogpantduneo.png', 500)}" alt="Jogpant DUNEO bleu"></div>
+    <div class="sh sec"><h3>Les essentiels</h3><button data-tab="shop">Tout voir</button></div>
+    <div class="rail">${['core', 'dark', 'alto', 'nuby', 'elvi'].map((id) => card(P.find((p) => p.id === id))).join('')}</div>
+    <div class="clubcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:400 22px var(--f-t);text-transform:uppercase">Le Club</b><span class="small">${S.pts} points</span></div><div class="bar"><i style="width:${g.w}%"></i></div><p class="small">${g.txt}</p><button class="bt dk" data-tab="club">Voir mes avantages</button></div>
+    <div class="sh sec"><h3>Le parfum</h3></div>
+    <div class="sec"><button class="pc" data-open="p2209" style="grid-template-columns:120px 1fr;align-items:center;gap:14px;width:100%"><span class="im"><img src="${im('Parfum_22.09_peche_safran_et_ambre.png', 300)}" alt="Eau de parfum 22.09"></span><span style="display:grid;gap:6px"><b style="font:400 30px/1 var(--f-t)">22.09</b><span class="sb">Pêche, safran, ambre · 100 ml</span><span style="font-size:14px">${eur(125)}</span></span></button></div>
+    <p class="sample">Maquette : client et points fictifs.</p>`;
+  },
+  notifs() {
+    return `<div class="ah"><button class="icb" aria-label="Retour" data-tab="home">${svg('back')}</button><span class="lab">Notifications</span><span style="width:44px"></span></div>
+    <div class="list">${NOTIFS.map(([k, t, d, w, n]) => `<div class="nt ${n ? 'new' : ''}"><span class="ic">${svg(k)}</span><span><b>${t}</b><br>${d}<time>${w}</time></span></div>`).join('')}</div>
+    <div class="sec" style="margin-top:8px"><div class="it" style="border:0"><span class="ic">${svg('cog')}</span><span>Préférences<small>Drops, offres, colis, Club : au choix</small></span><span aria-hidden="true">›</span></div></div>`;
+  },
+  shop() {
+    const list = P.filter((p) => S.cat === 'all' || p.cat === S.cat);
+    return `<div class="ah"><h2 style="font-size:34px">Boutique</h2><button class="icb" aria-label="Rechercher" data-toast="Recherche dans tout le catalogue Shopify.">${svg('shop')}</button></div>
+    <div class="chips" role="group" aria-label="Catégories">${CATS.map(([k, l]) => `<button data-cat="${k}" aria-pressed="${S.cat === k}">${l}</button>`).join('')}</div>
+    <p class="small sec" style="margin:14px 0 12px">${list.length} produit${list.length > 1 ? 's' : ''}</p>
+    <div class="grid">${list.map((p) => card(p)).join('')}</div><div style="height:24px"></div>`;
+  },
+  product() {
+    const p = P.find((x) => x.id === S.pid), c = p.c[S.ci];
+    const soldAll = p.out.length === p.s.length;
+    return `<div class="pd"><div class="gal"><button class="icb back" aria-label="Retour" data-back>${svg('back')}</button>${p.drop ? `<span class="fl" style="left:auto;right:12px;top:12px">${p.drop}</span>` : ''}<img src="${im(c[2], 800)}" alt="${p.n} ${p.t} ${c[0]}"></div>
+    <div class="in"><div><p class="lab">${p.t} · ${c[0]}</p><h2 style="margin-top:8px">${p.n}</h2></div>
+    <div class="pr"><b>${eur(p.p)}</b>${p.r ? `<span class="stars"><span>${'<i></i>'.repeat(5)}</span>${p.r} avis</span>` : ''}</div>
+    ${p.c.length > 1 ? `<div><p class="small" style="margin-bottom:8px">Couleur : <b style="color:var(--ink)">${c[0]}</b></p><div class="colors">${p.c.map((x, i) => `<button data-col="${i}" aria-pressed="${i === S.ci}" aria-label="${x[0]}" style="background:${x[1]}"></button>`).join('')}</div></div>` : ''}
+    <div><p class="small" style="margin-bottom:8px">${p.fmt ? 'Format' : 'Taille'}${soldAll ? ' · bientôt disponible' : ''}</p><div class="sizes" style="${p.fmt ? 'grid-template-columns:120px' : ''}">${p.s.map((s) => `<button data-size="${s}" aria-pressed="${S.size === s}" class="${p.out.includes(s) ? 'x' : ''}">${s}</button>`).join('')}</div></div>
+    ${soldAll ? `<button class="bt dk full" data-toast="C'est noté : notification dès le lancement de ${p.n}.">${svg('bell')}S'inscrire au drop</button>` : `<button class="bt dk full" data-add>Ajouter au panier · ${eur(p.p)}</button>`}
+    <div class="earn"><i>+${p.p}</i><span>points gagnés avec le Club · vous en avez ${S.pts}</span></div>
+    <p class="small">ou 3 × ${(p.p / 3).toFixed(2).replace('.', ',')} € sans frais avec Alma</p>
+    <div class="perks"><div><b>24/48 h</b>Livraison offerte</div><div><b>14 jours</b>Pour changer d'avis</div>${p.fmt ? '<div><b>3× / 4×</b>Sans frais</div>' : '<div><b>Échange</b>Offert</div>'}</div>
+    </div></div>`;
+  },
+  cart() {
+    if (!S.cart.length) return `<div class="ah"><h2 style="font-size:34px">Panier</h2></div><div class="empty"><p>Votre panier est vide.</p><button class="bt dk" data-tab="shop">Voir la boutique</button></div>`;
+    const { sub, r, on, disc, tot } = totals();
+    return `<div class="ah"><h2 style="font-size:34px">Panier</h2><span class="small">${S.cart.reduce((a, l) => a + l.q, 0)} article(s)</span></div>
+    <div class="sec">${S.cart.map((l, i) => `<div class="line"><span class="im"><img src="${im(l.img, 200)}" alt=""></span><div><b style="font:400 17px var(--f-t)">${l.n}</b><p class="small">${l.t} · ${l.c} · ${l.s}</p><span class="qty"><button data-q="${i}" data-d="-1" aria-label="Retirer un">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="Ajouter un">+</button></span></div><b style="font-size:14px">${eur(l.p * l.q)}</b></div>`).join('')}
+    <div class="reward" style="margin-top:16px"><span><b>${r ? `Utiliser ${r[0]} pts` : 'Récompense Club'}</b><br><span class="small">${r ? `Code −${r[1]} % sur cette commande` : 'Dès 200 pts : −15 %'}</span></span><button class="sw2" role="switch" aria-checked="${!!on}" aria-label="Utiliser mes points" data-use ${r ? '' : 'disabled'}></button></div>
+    <div class="tot"><div><span>Sous-total</span><span>${eur(sub)}</span></div>${disc ? `<div><span>Code Club −${r[1]} %</span><span>−${eur(disc)}</span></div>` : ''}<div><span>Livraison 24/48 h</span><span>Offerte</span></div><div class="big"><span>Total</span><span>${eur(tot)}</span></div><div class="small" style="display:block">Vous gagnez <b style="color:var(--ink)">+${Math.floor(tot)} pts</b> avec cette commande.</div></div>
+    <button class="bt dk full" data-checkout>${svg('lock')}Payer · ${eur(tot)}</button>
+    <p class="small" style="text-align:center;margin:12px 0 24px">Paiement sécurisé par Shopify Checkout</p></div>`;
+  },
+  club() {
+    const g = progress();
+    let body = '';
+    if (S.seg === 'gagner') body = `<div class="list">${EARN.map(([k, t, d, v, m], i) => {
+      const st = S.sent[i];
+      const right = m === 'auto' ? `<span class="v">1 pt / €</span>` : m === 'done' ? `<span class="done">Fait ✓</span>` : st === 'wait' ? `<span class="wait">En validation</span>` : st === 'ok' ? `<span class="done">+${v} ✓</span>` : m === 'up' ? `<button class="go" data-up="${i}">+${v} · Envoyer</button>` : `<button class="go" data-link="${i}">+${v}</button>`;
+      return `<div class="it"><span class="ic">${svg(k)}</span><span>${t}<small>${d}</small></span>${right}</div>`; }).join('')}</div>`;
+    if (S.seg === 'depenser') body = `<div class="list">${REDEEM.map(([pt, e]) => `<div class="it"><span class="ic">${svg('tag')}</span><span>Code promotionnel −${e} %<small>${pt} points</small></span><button class="go" data-redeem="${pt}" ${S.pts >= pt ? '' : 'disabled'}>Débloquer</button></div>`).join('')}</div>
+      ${S.codes.length ? `<div class="sec" style="margin-top:14px;display:grid;gap:8px">${S.codes.map((c) => `<div class="code"><span style="font-size:16px">${c}</span><button data-copy="${c}">Copier</button></div>`).join('')}<p class="small">Le code fonctionne aussi sur le site.</p></div>` : `<p class="small sec" style="margin-top:12px">Le code s'ajoute au prochain paiement, sur le site ou dans l'app.</p>`}`;
+    if (S.seg === 'hist') body = `<div class="list">${[['bag', 'Commande #4821', '28 nov.', '+89'], ['cam', 'Photo portée validée', '2 déc.', '+30'], ['ref', 'Parrainage : Mehdi', '15 déc.', '+15 €'], ['hist', 'Solde repris de votre Espace membres', 'Jour de la bascule', '+221']].map(([k, t, d, v]) => `<div class="it"><span class="ic">${svg(k)}</span><span>${t}<small>${d}</small></span><span class="v">${v}</span></div>`).join('')}</div><p class="small sec" style="margin-top:12px">Votre historique Loyoly est conservé.</p>`;
+    return `<div class="ah"><h2 style="font-size:34px">Le Club</h2><button class="icb" aria-label="Parrainage" data-view="ref">${svg('ref')}</button></div>
+    <div class="mcard"><div class="row"><div><p class="lab">Yanis B. · membre</p><div class="big" style="margin-top:8px">${S.pts}<span style="font-size:28px"> pts</span></div></div></div><div class="bar"><i style="width:${g.w}%"></i></div><p style="font-size:13px;color:var(--pale)">${g.txt}</p></div>
+    <div class="seg" role="group" aria-label="Rubriques du Club">${[['gagner', 'Gagner'], ['depenser', 'Utiliser'], ['hist', 'Historique']].map(([k, l]) => `<button data-seg="${k}" aria-pressed="${S.seg === k}">${l}</button>`).join('')}</div>
+    <div style="height:6px"></div>${body}
+    <div class="sec" style="margin-top:20px"><button class="bt ln full" data-view="ref">${svg('ref')}Offrez 15 €, recevez 15 €</button></div>
+    <p class="sample">Barème Loyoly actuel, client fictif.</p>`;
+  },
+  ref() {
+    return `<div class="ah"><button class="icb" aria-label="Retour" data-tab="club">${svg('back')}</button><span class="lab">Parrainage</span><span style="width:44px"></span></div>
+    <div class="ref"><p class="lab">[ Offrez 15 €, recevez 15 € ]</p><h2>Partagez<br>l'expérience.</h2><p style="font-size:14px;color:var(--ink2)">Votre proche reçoit 15 € sur sa première commande. Vous recevez 15 € en remerciement.</p>
+    <div class="code"><span>YANIS15</span><button data-copy="YANIS15">Copier</button></div>
+    <button class="bt dk full" data-toast="Partage par WhatsApp, SMS ou Instagram, avec votre lien de parrainage habituel.">${svg('share')}Partager mon lien</button></div>
+    <div class="sh sec"><h3>Comment ça marche</h3></div>
+    <div class="steps"><div><b>1</b><span>Vous partagez votre lien ou votre code, les mêmes qu'avant.</span></div><div><b>2</b><span>Votre proche passe sa première commande avec 15 € offerts.</span></div><div><b>3</b><span>Vous recevez 15 € pour votre prochaine commande.</span></div></div>
+    <div class="sh sec"><h3>Mes filleuls</h3><span class="small">2 validés</span></div>
+    <div class="list">${[['Mehdi', 'Commande validée', 1], ['Thomas', 'Commande validée', 1], ['Ilyes', 'Invitation envoyée', 0]].map(([n, s, ok]) => `<div class="it"><span class="ic">${svg('user')}</span><span>${n}<small>${s}</small></span><span class="st ${ok ? 'ok2' : ''}">${ok ? '+15 €' : 'En attente'}</span></div>`).join('')}</div>
+    <p class="sample">Filleuls fictifs.</p>`;
+  },
+  account() {
+    const o = S.order;
+    return `<div class="ah"><h2 style="font-size:34px">Compte</h2><span class="small">Yanis B.</span></div>
+    <div class="sec" style="display:grid;gap:12px">
+    ${o ? `<div class="ord"><div class="row"><b>Commande ${o.no}</b><span class="st">Préparation</span></div><div class="track"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="row small"><span>Payée · ${eur(o.tot)}</span><span>+${o.pts} pts</span></div></div>` : ''}
+    <div class="ord"><div class="row"><b>Commande #4821</b><span class="st ok2">Livrée</span></div><div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="row small"><span>CORE · Amande · 42</span>${S.sent[2] ? '<span class="done">Avis ✓</span>' : '<button class="go" data-link="2">Avis · +25</button>'}</div></div>
+    </div>
+    <div class="list" style="margin-top:12px">${[['bell', 'Notifications', 'Drops, offres, colis, Club'], ['pin', 'Adresses', '1 adresse enregistrée'], ['truck', 'Suivi de colis', 'Mis à jour en direct'], ['box', 'Retours et échanges', '14 jours, via le portail retours'], ['lock', 'Connexion', 'Même compte que sur timssan.com']].map(([k, t, d]) => `<div class="it"><span class="ic">${svg(k)}</span><span>${t}<small>${d}</small></span><span aria-hidden="true">›</span></div>`).join('')}</div>
+    <p class="sample">Client et commandes fictifs.</p>`;
+  }
+};
+
+const TABS = [['home', 'Accueil', 'home'], ['shop', 'Boutique', 'shop'], ['club', 'Club', 'club'], ['cart', 'Panier', 'bag'], ['account', 'Compte', 'user']];
+const JUMP = [['home', 'Accueil'], ['shop', 'Boutique'], ['product', 'Fiche produit'], ['cart', 'Panier & points'], ['club', 'Le Club'], ['ref', 'Parrainage'], ['notifs', 'Notifications'], ['account', 'Compte']];
+
+function totals() { const sub = S.cart.reduce((a, l) => a + l.p * l.q, 0), r = bestR(), on = !!(S.use && r), disc = on ? Math.round(sub * r[1]) / 100 : 0; return { sub, r, on, disc, tot: sub - disc }; }
+function render(keep) {
+  const y = screen.scrollTop;
+  screen.innerHTML = V[S.view]();
+  screen.scrollTop = keep ? y : 0;
+  const cnt = S.cart.reduce((a, l) => a + l.q, 0);
+  $('tabs').innerHTML = TABS.map(([k, l, ic]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${svg(ic)}${l}${k === 'cart' && cnt ? `<span class="badge">${cnt}</span>` : ''}</button>`).join('');
+  $('jump').innerHTML = JUMP.map(([k, l]) => `<button data-jump="${k}" aria-pressed="${S.view === k}">${l}</button>`).join('');
+}
+function go(view, tab) { S.view = view; S.tab = tab || ({ ref: 'club', notifs: 'home' })[view] || (view === 'product' ? S.tab : view); if (view === 'notifs') S.unread = 0; render(); }
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+function sheet(html) { $('toast').classList.remove('on'); $('sheet').innerHTML = '<div class="grab"></div>' + html; $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); }
+function closeSheet() { $('sheet').classList.remove('on'); $('sheetBg').classList.remove('on'); }
+function payView() {
+  const { tot, on, r } = totals();
+  const opts = [['apple', 'Apple Pay'], ['shop', 'Shop Pay'], ['card', 'Carte bancaire'], ['alma', 'Alma · 3× ' + (tot / 3).toFixed(2).replace('.', ',') + ' €']];
+  sheet(`<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:400 26px var(--f-t);text-transform:uppercase">Paiement</b><span style="font-weight:700">${eur(tot)}</span></div>
+  <p class="small" style="margin-top:6px">Livraison à Yanis B. · 24/48 h offerte${on ? ` · code Club −${r[1]} % appliqué` : ''}</p>
+  <div class="pay" role="group" aria-label="Moyen de paiement">${opts.map(([k, l]) => `<button data-pm="${k}" aria-pressed="${S.pay === k}"><span>${l}</span><span aria-hidden="true">${S.pay === k ? '●' : '○'}</span></button>`).join('')}</div>
+  <div class="pay"><button class="blk" data-confirm>Confirmer le paiement</button></div>
+  <p class="secure">${svg('lock')}Checkout Shopify : les moyens de paiement déjà actifs sur timssan.com.</p>`);
+}
+function done() {
+  const { tot, on, r } = totals();
+  if (on) S.pts -= r[0];
+  S.order = { no: '#4907', tot, pts: Math.floor(tot) };
+  S.pts += S.order.pts;
+  sheet(`<div class="ok"><span class="ck">${svg('check')}</span><b style="font:400 30px/1 var(--f-t);text-transform:uppercase">Merci Yanis</b><p style="font-size:14px">Commande ${S.order.no} confirmée · ${eur(tot)}</p><p class="small">+${S.order.pts} pts ajoutés à votre Club. La commande apparaît dans l'admin Shopify, canal « Application », comme une commande du site.</p><button class="bt dk full" data-after>Suivre ma commande</button></div>`);
+  S.cart = []; S.use = false;
+}
+function upSheet(i) {
+  const e = EARN[i], ph = e[0] === 'cam';
+  sheet(`<b style="font:400 26px var(--f-t);text-transform:uppercase">${e[1]}</b><p class="small" style="margin-top:6px">+${e[3]} points dès que l'équipe Timssan a validé votre ${ph ? 'photo' : 'vidéo'}.</p>
+  <div class="drop-zone">${svg('up')}<b>${ph ? 'Choisir une photo' : 'Choisir une vidéo'}</b><span class="small">Depuis la galerie ou l'appareil photo</span></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:14px"><input type="checkbox" id="okIg" checked style="width:20px;height:20px;margin:0;flex:none">J'accepte que Timssan republie mon contenu</label>
+  <div class="pay"><button class="blk" data-upsend="${i}">Envoyer</button></div>`);
+}
+
+/* tableaux et blocs de la page */
+$('earnTbl').innerHTML = EARN.map(([, t, d, v, m]) => `<tr><td><b>${t}</b><br><span class="small" style="font-size:13px">${m === 'up' ? "Envoyée depuis l'app ou le site, validée par l'équipe" : d}</span></td><td>${m === 'auto' ? '1 pt' : v + ' pts'}</td></tr>`).join('');
+$('redeemTbl').innerHTML = REDEEM.map(([pt, e]) => `<tr><td>Code promotionnel −${e} %</td><td>${pt} pts</td></tr>`).join('') + `<tr><td>Parrainage<br><span class="small" style="font-size:13px">Offrez 15 € à un proche</span></td><td>15 € reçus</td></tr>`;
+function mailFoot() {
+  $('mfoot').innerHTML = S.mail === 'm'
+    ? `<div><p class="lab">Votre Club Timssan</p><div class="big" style="margin-top:8px">340 points</div><div class="bar"><i style="width:97%"></i></div><small>Plus que 10 points pour votre code −20 %. Votre code −15 % est déjà disponible.</small><br><a href="#qr">Voir mes avantages</a></div><div class="qrmini">${QR}<span>L'app Timssan</span></div>`
+    : `<div><p class="lab">Le Club Timssan</p><div class="big" style="margin-top:8px;font-size:32px">Rejoignez le Club</div><small style="display:block;margin-top:10px">10 points offerts à la création du compte, des points à chaque achat, des codes de −15 % à −25 %.</small><a href="#reprise">Je rejoins le Club</a></div><div class="qrmini">${QR}<span>L'app Timssan</span></div>`;
+  document.querySelectorAll('[data-mail]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mail === S.mail));
+}
+const TRIG = [
+  ['Nouveau drop', "Dès qu'un produit passe en ligne avec le tag « drop », les membres sont prévenus avant tout le monde.", 1],
+  ['Retour en stock', "La taille attendue revient : notification à ceux qui l'ont demandée.", 1],
+  ['Récompense débloquée', 'Le client passe 200, 350 ou 500 points : son code l\'attend.', 1],
+  ['Panier oublié', "Un rappel doux quelques heures après, sans doublon avec l'e-mail Klaviyo.", 1],
+  ['Colis expédié', 'Suivi en direct, depuis la commande Shopify.', 1],
+  ['Promo ou offre', "Hassan choisit le message, le public et l'heure, puis envoie.", 0],
+  ['Points presque là', 'Il manque quelques points pour une récompense : petit coup de pouce.', 1],
+  ['Parrainage réussi', 'Le filleul a commandé : 15 € offerts au parrain.', 1]
+];
+$('trig').innerHTML = TRIG.map(([t, d, a]) => `<div><span class="k ${a ? '' : 'm'}">${a ? 'Automatique' : 'Envoyée par Hassan'}</span><b>${t}</b><p>${d}</p></div>`).join('');
+$('lockN').innerHTML = NOTIFS.slice(0, 3).map(([, t, d, w]) => `<div class="pn"><span class="ai">TM</span><span><b>${t}<span>${w}</span></b>${d}</span></div>`).join('');
+$('qr1').innerHTML = QR; $('qr2').innerHTML = QR;
+
+/* espace admin */
+const AT = [['dash', 'Tableau de bord', 'chart'], ['push', 'Notifications', 'send'], ['ugc', 'Photos & vidéos', 'cam'], ['members', 'Membres du Club', 'users'], ['auto', 'Automatisations', 'cog']];
+const KP = { '7': [['Installations', '86', '+12 %'], ['Utilisateurs actifs', '418', '+5 %'], ["Ventes dans l'app", '4 210 €', '+18 %'], ['Commandes app', '48', '+9 %']], '30': [['Installations', '1 240', '+21 %'], ['Utilisateurs actifs', '612', '+8 %'], ["Ventes dans l'app", '18 430 €', '+26 %'], ['Commandes app', '214', '+14 %']], '90': [['Installations', '3 105', '+34 %'], ['Utilisateurs actifs', '1 380', '+15 %'], ["Ventes dans l'app", '51 900 €', '+31 %'], ['Commandes app', '602', '+22 %']] };
+const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const APP = [6, 8, 9, 11, 13, 14, 17, 18, 22, 25, 31, 36], SITE = [48, 46, 50, 47, 52, 49, 45, 47, 53, 55, 62, 70];
+const MEM = [['Yanis B.', 340, 4, 'App + site', 'Il y a 2 h'], ['Karim A.', 515, 7, 'App', 'Hier'], ['Sofiane M.', 205, 2, 'Site', '3 j'], ['Lucas D.', 90, 1, 'App', '5 j'], ['Nassim R.', 760, 11, 'App + site', '1 sem.'], ['Julien P.', 30, 1, 'Site', '2 sem.']];
+const UGC = [['Karim A.', 'Photo portée', 30, 'jogpant_marine.png'], ['Lucas D.', 'Avis vidéo', 75, 'dark_800fa4bb-f8d6-4247-b5d7-01e0cec905eb.png'], ['Sofiane M.', 'Photo portée', 30, 'jogpant-homme-core-amande-fantome.jpg']];
+const AV = {
+  dash() {
+    const k = KP[S.per];
+    return `<div class="mh"><h3>Tableau de bord</h3><div class="per" role="group" aria-label="Période">${[['7', '7 jours'], ['30', '30 jours'], ['90', '90 jours']].map(([v, l]) => `<button data-per="${v}" aria-pressed="${S.per === v}">${l}</button>`).join('')}</div></div>
+    <div class="kpis">${k.map(([l, v, d]) => `<div class="kpi"><span>${l}</span><b>${v}</b><em>${d} vs période d'avant</em></div>`).join('')}</div>
+    <div class="two">
+      <div class="pane"><h4>Ventes par canal · k€ par mois</h4><div class="bars">${APP.map((a, i) => `<span><i class="s" style="height:${SITE[i] * .7}%"></i><i style="height:${a * .7}%"></i></span>`).join('')}</div><div class="bx">${MONTHS.map((m) => `<span>${m}</span>`).join('')}</div><div class="leg"><span><i style="background:var(--ink)"></i>Application</span><span><i style="background:#b9c6d3"></i>Site</span></div></div>
+      <div class="pane"><h4>Parcours dans l'app · 30 jours</h4><div class="funnel">${[['Ouvertures', 100, '9 820'], ['Produit vu', 62, '6 090'], ['Ajout au panier', 21, '2 060'], ['Paiement lancé', 9, '880'], ['Commande', 5.6, '214']].map(([l, w, v]) => `<div class="fn"><span>${l}</span><div><i style="width:${w}%"></i></div><b>${v}</b></div>`).join('')}</div><p class="small">Conversion app : 3,9 % · panier moyen : 86 €</p></div>
+    </div>
+    <div class="two">
+      <div class="pane"><h4>Produits les plus vus dans l'app</h4><div class="rows">${[['CORE · Jogpant denim', 1840, 100], ['DUNEO · Jogpant denim', 1520, 83], ['DARK · Jogpant denim', 1210, 66], ['ALTO · Jogpant', 980, 53], ['22.09 · Eau de parfum', 610, 33]].map(([n, v, w]) => `<div class="rw"><span>${n}</span><b>${v.toLocaleString('fr-FR')} vues</b><div class="bar"><i style="width:${w}%"></i></div></div>`).join('')}</div></div>
+      <div class="pane"><h4>Club & notifications</h4><div class="rows">${[['Membres du Club', '3 860'], ['Points distribués', '41 200'], ['Codes utilisés', '186'], ['Parrainages réussis', '54'], ['Ouverture des notifications', '18 %'], ['Ventes après une notification', '6 340 €']].map(([l, v]) => `<div class="rw" style="padding-bottom:8px;border-bottom:1px solid var(--line)"><span>${l}</span><b>${v}</b></div>`).join('')}</div></div>
+    </div>`;
+  },
+  push() {
+    return `<div class="mh"><h3>Envoyer une notification</h3></div>
+    <div class="two">
+      <div class="pane form">
+        <label for="pT">Titre<input id="pT" value="−20 % sur le denim ce week-end" maxlength="60"></label>
+        <label for="pM">Message<textarea id="pM" maxlength="160">Jusqu'à dimanche minuit, sur toute la collection denim.</textarea></label>
+        <div class="row2"><label for="pA">Public<select id="pA"><option>Tous les utilisateurs de l'app</option><option>Membres du Club</option><option>Membres proches d'une récompense</option><option>Inactifs depuis 60 jours</option><option>Ont regardé du denim</option></select></label>
+        <label for="pL">Ouvre la page<select id="pL"><option>Collection Denim</option><option>Accueil</option><option>Le Club</option><option>Un produit</option></select></label></div>
+        <div class="row2"><label for="pW">Quand<select id="pW"><option>Maintenant</option><option>Samedi à 10 h</option><option>Choisir une date</option></select></label><label for="pC">Estimation<input id="pC" value="≈ 1 180 téléphones" readonly></label></div>
+        <button class="bt dk full" data-psend>Programmer l'envoi</button>
+      </div>
+      <div class="pane"><h4>Aperçu sur le téléphone</h4><div class="pv"><div class="pn"><span class="ai">TM</span><span><b><span id="pvT" style="color:#111;font-size:13px;font-weight:700;white-space:normal">−20 % sur le denim ce week-end</span><span>maintenant</span></b><span id="pvM">Jusqu'à dimanche minuit, sur toute la collection denim.</span></span></div></div>
+      <h4 style="margin-top:8px">Derniers envois</h4><div class="rows">${[['Nouveau drop : DUNEO', 'Ouverture 31 %'], ["Soldes d'hiver", 'Ouverture 22 %'], ['Votre code −15 % vous attend', 'Ouverture 27 %']].map(([a, b]) => `<div class="rw" style="padding-bottom:8px;border-bottom:1px solid var(--line)"><span>${a}</span><b>${b}</b></div>`).join('')}</div></div>
+    </div>`;
+  },
+  ugc() {
+    return `<div class="mh"><h3>Photos & vidéos à valider</h3><span class="small">${UGC.filter((u, i) => !S.ugc[i]).length} en attente</span></div>
+    <div class="ugc">${UGC.map(([n, t, v, f], i) => `<div class="ug"><div class="ph"><span>${t}</span><img src="${im(f, 400)}" alt="${t} de ${n}"></div><div class="in"><b>${n}</b><span class="small">+${v} points si validé · accord de republication : oui</span>${S.ugc[i] ? `<span class="${S.ugc[i] === 'ok' ? 'done' : 'wait'}">${S.ugc[i] === 'ok' ? `Validé · +${v} pts crédités` : 'Refusé · client prévenu'}</span>` : `<div class="act"><button class="y" data-ug="${i}" data-r="ok">Valider</button><button data-ug="${i}" data-r="no">Refuser</button></div>`}</div></div>`).join('')}</div>
+    <p class="small">Les photos et vidéos arrivent de l'app et du site. En un clic, les points sont crédités et le client reçoit une notification.</p>`;
+  },
+  members() {
+    return `<div class="mh"><h3>Membres du Club</h3><div class="form" style="width:min(320px,100%)"><input aria-label="Rechercher un membre" placeholder="Rechercher un nom ou un e-mail" id="mq"></div></div>
+    <div class="tblw"><table class="tbl2"><thead><tr><th>Membre</th><th style="text-align:right">Points</th><th style="text-align:right">Commandes</th><th>Utilise</th><th>Dernière visite</th></tr></thead><tbody id="mbody">${memRows('')}</tbody></table></div>
+    <p class="small">Depuis la fiche d'un membre, on peut ajouter ou retirer des points à la main (geste commercial, erreur). Chaque mouvement est tracé.</p>`;
+  },
+  auto() {
+    return `<div class="mh"><h3>Automatisations</h3><span class="small">Tout part de Shopify, rien à saisir</span></div>
+    <div class="pane">${[['Points à chaque commande', 'Crédités à la commande, retirés en cas de remboursement'], ['Avis Trustpilot', '+25 points, après l\'avis vérifié'], ['Newsletter', '+15 points, à l\'inscription Klaviyo'], ['Instagram', '+10 points, abonnement au compte'], ['Notification « Nouveau drop »', 'Produit publié avec le tag drop'], ['Notification « Retour en stock »', 'Stock Shopify repassé au-dessus de zéro'], ['Bloc Club dans Klaviyo', 'Solde envoyé au profil Klaviyo à chaque mouvement'], ['Parrainage', '15 € au filleul, 15 € au parrain après commande']].map(([t, d]) => `<div class="au"><span>${t}<small>${d}</small></span><span class="done">Actif</span></div>`).join('')}</div>`;
+  }
+};
+function memRows(q) { q = q.toLowerCase(); return MEM.filter((m) => m[0].toLowerCase().includes(q)).map(([n, p, o, u, l]) => `<tr><td>${n}</td><td class="n">${p}</td><td class="n">${o}</td><td>${u}</td><td>${l}</td></tr>`).join('') || '<tr><td colspan="5">Aucun membre trouvé</td></tr>'; }
+function renderAdmin() {
+  $('side').innerHTML = `<span class="logo">TIMSSAN<sup>™</sup></span>` + AT.map(([k, l, ic]) => `<button data-adm="${k}" ${S.admin === k ? 'aria-current="page"' : ''}>${svg(ic)}${l}</button>`).join('') + `<span class="who">Connecté : Hassan · Timssan</span>`;
+  $('amain').innerHTML = AV[S.admin]();
+}
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'pT') $('pvT').textContent = e.target.value;
+  if (e.target.id === 'pM') $('pvM').textContent = e.target.value;
+  if (e.target.id === 'mq') $('mbody').innerHTML = memRows(e.target.value);
+});
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'sheetBg') { closeSheet(); return; }
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.adm) { S.admin = d.adm; renderAdmin(); return; }
+  if (d.per) { S.per = d.per; renderAdmin(); return; }
+  if (d.ug) { S.ugc[d.ug] = d.r; renderAdmin(); return; }
+  if (d.psend !== undefined) { t.textContent = 'Programmée ✓ (exemple)'; return; }
+  if (d.mail) { S.mail = d.mail; mailFoot(); return; }
+  if (!t.closest('#phone') && !d.jump) return;
+  if (d.jump) { const v = d.jump; if (v === 'product') { S.pid = 'core'; S.ci = 0; S.size = null; } if (v === 'cart' && !S.cart.length) { const p = P[0]; S.cart.push({ id: p.id, n: p.n, t: p.t, c: p.c[0][0], s: '42', p: p.p, q: 1, img: p.c[0][2] }); } go(v, v === 'product' ? 'shop' : undefined); $('phone').scrollIntoView({ block: 'nearest' }); return; }
+  if (d.tab) { go(d.tab, d.tab); return; }
+  if (d.view) { go(d.view); return; }
+  if (d.open) { S.pid = d.open; S.ci = +(d.ci || 0); S.size = null; S.view = 'product'; render(); return; }
+  if (d.back !== undefined) { const b = S.tab === 'home' ? 'home' : 'shop'; go(b, b); return; }
+  if (d.cat) { S.cat = d.cat; render(true); return; }
+  if (d.col !== undefined) { S.ci = +d.col; render(true); return; }
+  if (d.size) { const p = P.find((x) => x.id === S.pid); if (p.out.includes(d.size)) { toast(`${d.size} épuisé : notification dès son retour.`); return; } S.size = d.size; render(true); return; }
+  if (d.add !== undefined) { const p = P.find((x) => x.id === S.pid); if (!S.size && p.s.length > 1) { toast(p.fmt ? 'Choisissez votre format.' : 'Choisissez votre taille.'); return; } const s = S.size || p.s[0], c = p.c[S.ci]; const ex = S.cart.find((l) => l.id === p.id && l.c === c[0] && l.s === s); if (ex) ex.q++; else S.cart.push({ id: p.id, n: p.n, t: p.t, c: c[0], s, p: p.p, q: 1, img: c[2] }); render(true); toast(`${p.n} ${c[0]} · ${s} ajouté au panier.`); return; }
+  if (d.q !== undefined) { const l = S.cart[+d.q]; l.q += +d.d; if (l.q <= 0) S.cart.splice(+d.q, 1); render(true); return; }
+  if (d.use !== undefined) { S.use = !S.use; render(true); return; }
+  if (d.checkout !== undefined) { payView(); return; }
+  if (d.pm) { S.pay = d.pm; payView(); return; }
+  if (d.confirm !== undefined) { done(); return; }
+  if (d.after !== undefined) { closeSheet(); go('account', 'account'); return; }
+  if (d.seg) { S.seg = d.seg; render(true); return; }
+  if (d.up !== undefined) { upSheet(+d.up); return; }
+  if (d.upsend !== undefined) { S.sent[+d.upsend] = 'wait'; closeSheet(); render(true); toast("Envoyé : vos points arrivent dès la validation par l'équipe."); return; }
+  if (d.link !== undefined) { const i = +d.link; if (!S.sent[i]) { S.sent[i] = 'ok'; S.pts += EARN[i][3]; render(true); toast(`+${EARN[i][3]} points ajoutés à votre Club.`); } return; }
+  if (d.redeem) { const pt = +d.redeem, r = REDEEM.find((x) => x[0] === pt); if (S.pts >= pt) { S.pts -= pt; S.codes.unshift('CLUB' + r[1] + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()); render(true); toast(`Code −${r[1]} % débloqué.`); } return; }
+  if (d.copy) { try { navigator.clipboard.writeText(d.copy).then(() => toast('Code copié.'), () => toast('Code : ' + d.copy)); } catch (x) { toast('Code : ' + d.copy); } return; }
+  if (d.toast) { toast(d.toast); return; }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+mailFoot(); renderAdmin(); render();
+}
+</script>
+</body>
+</html>
